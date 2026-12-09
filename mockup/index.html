@@ -352,9 +352,9 @@ h2 em{color:var(--teal-d)}
       <p class="kicker">Where we clean</p>
       <h2>Houghton &amp; <em>Keweenaw</em> counties</h2>
       <ul class="towns">
-        <li>Houghton</li><li>Hancock</li><li>Calumet</li><li>Laurium</li><li>Lake Linden</li><li>Hubbell</li><li>Chassell</li><li>Dollar Bay</li><li>South Range</li><li>Mohawk</li><li>Eagle River</li><li>Eagle Harbor</li><li>Copper Harbor</li>
+        <li>Mohawk</li><li>Ahmeek</li><li>Allouez</li><li>Calumet</li><li>Laurium</li><li>Lake Linden</li><li>Hubbell</li><li>Houghton</li><li>Hancock</li><li>Dollar Bay</li><li>Chassell</li><li>South Range</li><li>Eagle River</li><li>Eagle Harbor</li><li>Copper Harbor</li>
       </ul>
-      <p class="lead" style="font-size:16px">Somewhere nearby that's not listed? Ask anyway.</p>
+      <p class="lead" style="font-size:16px">Based in Mohawk, right in the Keweenaw. Somewhere nearby that's not listed? Ask anyway.</p>
 
       <h2 style="margin-top:56px">Questions</h2>
       <div class="faq">
@@ -378,7 +378,7 @@ h2 em{color:var(--teal-d)}
 
 <footer class="foot">
   <div class="wrap">
-    <span>© 2026 J&amp;A Cleaning LLC · Houghton, Michigan · <span class="nowrap">(906) 370-7765</span></span>
+    <span>© 2026 J&amp;A Cleaning LLC · Mohawk, Michigan · <span class="nowrap">(906) 370-7765</span></span>
     <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
   </div>
 </footer>
@@ -558,7 +558,7 @@ function render(){
  var h='<h3>'+esc(q.h)+'</h3>'+(q.s?'<p class="sub">'+esc(q.s)+'</p>':'');
  if(q.type==='date'){h+='<div class="fld"><label for="f-date">'+q.label+'</label><input id="f-date" type="date" value="'+esc(val(k)||'')+'"></div><button class="opt" data-v="Not sure yet" aria-pressed="'+(val(k)==='Not sure yet')+'"><span class="ot"><b>Not sure yet</b></span></button>';}
  else if(q.type==='contact'){var c=S.contact;h+='<div class="fld"><label for="f-name">Your name</label><input id="f-name" autocomplete="given-name" value="'+esc(c.name)+'"></div>'+
-  '<div class="fld"><label for="f-town">Town</label><select id="f-town">'+['','Houghton','Hancock','Calumet','Laurium','Lake Linden','Hubbell','Chassell','Dollar Bay','South Range','Mohawk','Eagle River','Eagle Harbor','Copper Harbor','Somewhere else'].map(function(t){return '<option'+(t===c.town?' selected':'')+' value="'+t+'">'+(t||'Pick your town')+'</option>';}).join('')+'</select></div>'+
+  '<div class="fld"><label for="f-town">Town</label><select id="f-town">'+['','Mohawk','Ahmeek','Allouez','Calumet','Laurium','Lake Linden','Hubbell','Houghton','Hancock','Dollar Bay','Chassell','South Range','Eagle River','Eagle Harbor','Copper Harbor','Somewhere else'].map(function(t){return '<option'+(t===c.town?' selected':'')+' value="'+t+'">'+(t||'Pick your town')+'</option>';}).join('')+'</select></div>'+
   '<div class="fld"><label for="f-notes">Anything else Jess should know? <span style="font-weight:400;color:var(--soft)">(optional)</span></label><textarea id="f-notes" placeholder="Gate code, problem spots, best days...">'+esc(c.notes)+'</textarea></div>';}
  else{var multi=!q.one,os=optsFor(k),cur_=val(k)||(multi?[]:null);
   h+='<div class="opts'+(q.two?' two':'')+'">'+os.map(function(o){var on=multi?cur_.indexOf(o.v)>-1:cur_===o.v;
