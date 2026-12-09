@@ -108,6 +108,13 @@ h2 em{color:var(--teal-d)}
 .rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
 .rph{border:2px dashed #B8D9DF;border-radius:20px;padding:22px;background:#fff;color:var(--soft);font-size:15px}
 .rph .stars{color:var(--or);letter-spacing:2px;font-size:18px}
+.rcard{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.rcard .stars{color:var(--or-d);letter-spacing:2px;font-size:18px}
+.rcard blockquote{margin:0;font-size:16.5px;line-height:1.55;color:var(--ink)}
+.rcard figcaption{margin-top:auto;font-size:14.5px;color:var(--soft)}
+.rcard figcaption b{color:var(--ink)}
+.hstars{margin-top:18px;font-size:15px;color:var(--ink2);font-weight:600}
+.hstars span{color:var(--or-d);letter-spacing:2px}
 .note{background:#FFF6D8;border:1px solid #ECD68C;color:#5B4708;border-radius:14px;padding:12px 14px;font-size:14.5px;margin-top:16px;max-width:36em}
 .note b{display:block}
 
@@ -231,6 +238,7 @@ h2 em{color:var(--teal-d)}
         <button class="btn btn-or" data-finder>Get my free quote</button>
         <a class="btn btn-ghost" href="tel:+19063707765">Call or text <span class="nowrap">(906) 370-7765</span></a>
       </div>
+      <p class="hstars"><span aria-hidden="true">★★★★★</span> 5.0 on Google · "efficient, thorough and detail oriented"</p>
       <ul class="chips">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Insured, COI on request</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Supplies provided</li>
@@ -311,12 +319,13 @@ h2 em{color:var(--teal-d)}
     <div class="wrap">
       <p class="kicker">Happy clients</p>
       <h2>What people <em>say</em></h2>
+      <p class="lead"><span style="color:var(--or-d);letter-spacing:2px" aria-hidden="true">★★★★★</span> <b style="color:var(--ink)">5.0</b> from every review on Google</p>
       <div class="rv">
-        <div class="rph"><div class="stars" aria-hidden="true">★★★★★</div><p>Facebook review goes here.</p><b>Client name</b></div>
-        <div class="rph"><div class="stars" aria-hidden="true">★★★★★</div><p>Facebook review goes here.</p><b>Client name</b></div>
-        <div class="rph"><div class="stars" aria-hidden="true">★★★★★</div><p>Facebook review goes here.</p><b>Client name</b></div>
+        <figure class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"J&amp;A does a great job, they're efficient, thorough and detail oriented. My house is always tidied, refreshed and clean after J&amp;A visits. J&amp;A also does a good job communicating scheduling plans. Would recommend."</blockquote><figcaption><b>Danielle A.</b> · Google review</figcaption></figure>
+        <figure class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Jessica is so kind and does a great job! Her communication is great and I'm so glad I found her."</blockquote><figcaption><b>Rowan K.</b> · Google review</figcaption></figure>
+        <figure class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Highly recommend using J&amp;A! Always prompt and done well! Very good with customer communication as well! Thank you!"</blockquote><figcaption><b>Vianna M.</b> · Google review</figcaption></figure>
+        <figure class="rcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Amazing work! It was a pleasure working with you."</blockquote><figcaption><b>Joe Z.</b> · Google review</figcaption></figure>
       </div>
-      <div class="note"><b>Note for Russell:</b> These spots fill in with Jess's real reviews once you send them. Nothing here will be made up.</div>
     </div>
   </section>
 
