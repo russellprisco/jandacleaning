@@ -1,0 +1,618 @@
+<title>J&amp;A Cleaning Site</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
+<style>
+:root{--ink:#18252B;--ink2:#2C4850;--soft:#4B6168;--teal:#0FA3B1;--teal-d:#0B7F8B;--teal-dd:#08616A;--bub:#E2F5F7;--line:#DCE9EC;--bg:#F7FBFC;--card:#FFFFFF;--or:#F6A531;--or-d:#E08A10;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal-d)}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+h2{font:700 clamp(30px,5vw,42px)/1.1 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
+h2 em{color:var(--teal-d)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.sec{padding-block:72px}
+.kicker{font:700 13px/1 Outfit;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);margin:0 0 12px}
+.lead{color:var(--soft);font-size:18px;max-width:36em;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px Outfit;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-or{background:var(--or);color:var(--ink);box-shadow:0 8px 20px -10px rgba(224,138,16,.9)}
+.btn-or:hover{background:#F8B04A}
+.btn-ghost{background:#fff;color:var(--teal-dd);border:2px solid var(--teal)}
+.btn small{font-weight:500;font-size:14px;opacity:.8}
+.nowrap{white-space:nowrap}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* slim bar */
+.bar{position:fixed;left:0;right:0;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(24,37,43,.1);transform:translateY(-110%);transition:transform .3s ease;padding-top:env(safe-area-inset-top,0px)}
+.bar.on{transform:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px}
+.bar img{height:38px;width:auto}
+.bar .acts{display:flex;gap:8px;align-items:center}
+.round{width:46px;height:46px;border-radius:50%;background:var(--bub);display:grid;place-items:center;color:var(--teal-dd);border:0;cursor:pointer}
+.bar .btn{min-height:46px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{padding-block:36px 56px;text-align:center;background:radial-gradient(circle at 15% 10%,#E9F8FA 0,transparent 45%),radial-gradient(circle at 90% 30%,#E9F8FA 0,transparent 40%)}
+.hero .logo{width:min(400px,86%);margin:0 auto}
+.hero h1{font:700 clamp(28px,5.4vw,46px)/1.12 "Playfair Display",Georgia,serif;margin:30px auto 0;max-width:15em}
+.hero p{color:var(--soft);font-size:18px;max-width:31em;margin:14px auto 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.cta .btn{flex:1 1 260px;max-width:340px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:24px;padding:0;list-style:none;font-weight:600;font-size:15px;color:var(--ink2)}
+.chips li{display:flex;align-items:center;gap:7px}
+.chips svg{color:var(--teal)}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:30px}
+.wcard{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;cursor:pointer;padding:0;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s}
+.wcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(24,37,43,.35)}
+.wcard .ph{aspect-ratio:7/4;background:var(--bub) center/cover}
+.wcard .ic{aspect-ratio:7/4;background:var(--bub);display:grid;place-items:center;color:var(--teal-d)}
+.wcard .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.wcard b{font-size:19px}
+.wcard span{color:var(--soft);font-size:15px;line-height:1.45}
+.wcard i{font-style:normal;margin-top:auto;padding-top:10px;color:var(--teal-d);font-weight:700;font-size:15px}
+
+/* scrub */
+.diff{background:#fff;border-block:1px solid var(--line)}
+.diffgrid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:860px){.diffgrid{grid-template-columns:minmax(0,1fr);gap:28px}}
+.scrub{position:relative;width:100%;max-width:440px;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#ddd;box-shadow:0 20px 40px -20px rgba(13,60,70,.5)}
+.scrub img,.scrub canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;font:700 12px/1 Outfit;letter-spacing:.1em;text-transform:uppercase;padding:8px 11px;border-radius:999px;pointer-events:none;transition:opacity .3s}
+.tag.b{left:12px;background:rgba(20,20,20,.62);color:#fff}.tag.a{right:12px;background:var(--teal);color:#fff}
+.seg{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;background:rgba(255,255,255,.94);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.seg button{font:600 15px Outfit;border:0;background:transparent;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:42px}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}
+.tabs button{font:600 15px Outfit;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{border-color:var(--teal);background:var(--bub);color:var(--teal-dd)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-inline:-4px;padding-inline:4px}
+.pair{flex:0 0 min(280px,78%);scroll-snap-align:start}
+.cmp{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#ddd;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .bf{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.35);pointer-events:none}
+.cmp .hd::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B7F8B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .hold{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:700 14px Outfit;border:0;background:rgba(255,255,255,.95);color:var(--ink);padding:11px 16px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer;white-space:nowrap;touch-action:none}
+.cmp.hl .bf{clip-path:none;opacity:0;transition:opacity .25s}
+.cmp.hl.show .bf{opacity:1}
+.cmp .mini{position:absolute;top:10px;font:700 11px/1 Outfit;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:999px;pointer-events:none}
+.cmp .mini.b{left:10px;background:rgba(20,20,20,.6);color:#fff}.cmp .mini.a{right:10px;background:var(--teal);color:#fff}
+.pair p{margin:8px 2px 0;font-weight:600;font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px;counter-reset:s;padding:0;list-style:none}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bub);color:var(--teal-dd);font-weight:700;font-size:18px;margin-bottom:12px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:16px}
+
+/* proof */
+.proof{background:var(--ink);color:#fff}
+.proof h2 em{color:#5FD4E0}
+.proof .lead{color:#C9DDE2}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:30px}
+.pg{background:#22353C;border-radius:20px;padding:22px;border:1px solid #2E464E}
+.pg b{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:6px}
+.pg b svg{color:#5FD4E0;flex-shrink:0}
+.pg span{color:#C9DDE2;font-size:15.5px}
+.quote{margin-top:30px;font:italic 700 clamp(20px,3vw,26px)/1.35 "Playfair Display",Georgia,serif;color:#fff;max-width:30em}
+.quote small{display:block;font:500 15px Outfit;color:#9FC3CA;margin-top:8px;font-style:normal}
+
+/* reviews placeholder */
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+.rph{border:2px dashed #B8D9DF;border-radius:20px;padding:22px;background:#fff;color:var(--soft);font-size:15px}
+.rph .stars{color:var(--or);letter-spacing:2px;font-size:18px}
+.note{background:#FFF6D8;border:1px solid #ECD68C;color:#5B4708;border-radius:14px;padding:12px 14px;font-size:14.5px;margin-top:16px;max-width:36em}
+.note b{display:block}
+
+/* about */
+.about{background:#fff;border-block:1px solid var(--line)}
+.agrid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:860px){.agrid{grid-template-columns:minmax(0,1fr);gap:28px}}
+.agrid .photo img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;width:100%}
+.agrid p{margin:14px 0 0;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.facts li{background:var(--bub);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--ink2)}
+.facts b{display:block;font:700 22px/1.1 Outfit;color:var(--teal-dd)}
+
+/* area + faq */
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.towns li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.faq{margin-top:26px;display:grid;gap:10px;max-width:760px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--teal-d);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 18px;color:var(--soft)}
+
+.final{text-align:center;background:var(--bub)}
+.final h2{max-width:14em;margin:0 auto}
+.foot{background:var(--ink);color:#C9DDE2;font-size:14px}
+.foot .wrap{padding-block:26px 40px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+.foot a{color:#fff}
+
+/* bottom bar (phones) */
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:39;display:none;gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.97);box-shadow:0 -6px 20px rgba(24,37,43,.12);transform:translateY(110%);transition:transform .3s}
+.bbar.on{transform:none}
+.bbar .btn{flex:1;min-height:50px;font-size:16px}
+@media(max-width:760px){.bbar{display:flex}.bar .btn{display:none}}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* finder sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet-wrap[hidden]{display:none!important}
+.scrim{position:absolute;inset:0;background:rgba(10,25,30,.5);opacity:0;transition:opacity .3s}
+.sheet{position:relative;width:100%;max-width:560px;max-height:min(92dvh,860px);background:#fff;border-radius:26px 26px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(min-width:700px){.sheet-wrap{align-items:center}.sheet{border-radius:26px;transform:translateY(40px);opacity:0;transition:transform .3s,opacity .3s}}
+.sheet-wrap.open .scrim{opacity:1}
+.sheet-wrap.open .sheet{transform:none;opacity:1}
+.sh-head{display:flex;align-items:center;gap:10px;padding:14px 14px 8px}
+.sh-head .ttl{flex:1;min-width:0}
+.sh-head .ttl p{margin:0}
+.sh-head .k{font:700 12px Outfit;letter-spacing:.14em;color:var(--teal-d);text-transform:uppercase}
+.sh-head .s{font-size:14px;color:var(--soft)}
+.sh-head .round{width:44px;height:44px}
+.prog{height:5px;background:#EDF4F6;margin:0 18px;border-radius:9px;overflow:hidden}
+.prog div{height:100%;background:var(--teal);border-radius:9px;transition:width .3s}
+.sh-body{overflow-y:auto;padding:16px 18px 8px;flex:1;min-height:0}
+.sh-body h3{font:700 25px/1.2 "Playfair Display",Georgia,serif;margin:4px 0 6px}
+.sh-body .sub{color:var(--soft);margin:0 0 16px;font-size:16px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;font:inherit;color:inherit;cursor:pointer;min-height:58px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#9ED6DE}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:var(--bub)}
+.opt .oi{width:40px;height:40px;border-radius:12px;background:var(--bub);display:grid;place-items:center;color:var(--teal-d);flex-shrink:0}
+.opt[aria-pressed="true"] .oi{background:#fff}
+.opt .ot{display:flex;flex-direction:column;min-width:0}
+.opt b{font-size:16.5px;line-height:1.3}
+.opt span{font-size:14px;color:var(--soft);line-height:1.35}
+.opt .pop{display:inline-block;margin-top:3px;font:700 11px Outfit;letter-spacing:.06em;text-transform:uppercase;color:var(--or-d)}
+.opt .ck{margin-left:auto;width:24px;height:24px;border-radius:7px;border:2px solid #B8D2D8;flex-shrink:0;display:grid;place-items:center}
+.opt[aria-pressed="true"] .ck{background:var(--teal);border-color:var(--teal)}
+.opt[aria-pressed="true"] .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opts.two .opt{justify-content:center;text-align:center;min-height:54px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld label{font-weight:600;font-size:15px}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,163,177,.18)}
+.sh-foot{padding:12px 18px 16px;border-top:1px solid #EDF4F6;display:flex;flex-direction:column;gap:10px}
+.sh-foot .btn{width:100%}
+.sh-foot .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.sum{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin:0 0 14px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #E6EFF1;font-size:15px}
+.sum div:last-child{border-bottom:0}
+.sum dt{color:var(--soft)}.sum dd{margin:0;font-weight:600;text-align:right}
+.rec{background:var(--bub);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.rec b{display:block;color:var(--teal-dd);margin-bottom:3px}
+.rec p{margin:0;font-size:15.5px}
+.nudge{display:flex;gap:12px;align-items:flex-start;border:1.5px dashed #F2C46F;background:#FFF9EC;border-radius:16px;padding:13px 14px;margin:0 0 14px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.nudge[aria-pressed="true"]{border-style:solid;border-color:var(--or);background:#FFF2D6}
+.nudge .ck{border-color:#E8B65A}
+.nudge[aria-pressed="true"] .ck{background:var(--or);border-color:var(--or)}
+.nudge .ck{margin:2px 0 0;width:24px;height:24px;border-radius:7px;border:2px solid;flex-shrink:0;display:grid;place-items:center}
+.nudge[aria-pressed="true"] .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.nudge b{display:block;font-size:16px}.nudge span{font-size:14.5px;color:var(--soft)}
+.next{font-size:14.5px;color:var(--soft);margin:0 0 6px}
+.phone-show{display:inline}.desk-show{display:none}
+@media(hover:hover) and (pointer:fine){.phone-show{display:none}.desk-show{display:inline}}
+.copied{font-size:14px;color:var(--teal-dd);text-align:center;min-height:20px}
+</style>
+
+<!-- slim bar -->
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a href="#top" aria-label="J&amp;A Cleaning, back to top"><img src="img/ja-logo-header-light.svg" alt="J&amp;A Cleaning" width="220" height="38"></a>
+    <div class="acts">
+      <a class="round" href="tel:+19063707765" aria-label="Call or text (906) 370-7765"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <button class="btn btn-or" data-finder>Free quote</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <img class="logo" src="img/ja-logo-stacked-light.svg" alt="J&amp;A Cleaning, Clean Spaces, Happier Places" width="400" height="231">
+      <h1>Come home to clean. We'll handle the rest.</h1>
+      <p>Homes, Airbnbs, rentals and businesses across Houghton and Keweenaw counties. Tell us what you need and Jess will text you a free quote.</p>
+      <div class="cta">
+        <button class="btn btn-or" data-finder>Get my free quote</button>
+        <a class="btn btn-ghost" href="tel:+19063707765">Call or text <span class="nowrap">(906) 370-7765</span></a>
+      </div>
+      <ul class="chips">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Insured, COI on request</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Supplies provided</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Cleaning since 2017</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Local, family-owned</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="who">
+    <div class="wrap">
+      <p class="kicker">Start here</p>
+      <h2>What can we <em>clean</em> for you?</h2>
+      <p class="lead">Pick the one that sounds like you. A few quick taps and Jess will know exactly what you need.</p>
+      <div class="who" id="who-cards"></div>
+    </div>
+  </section>
+
+  <section class="sec diff reveal" id="difference">
+    <div class="wrap">
+      <div class="diffgrid">
+        <div>
+          <div class="scrub" id="scrub">
+            <img id="scrubAfter" src="img/shower-stall-after.webp" alt="A shower stall after J&amp;A cleaned it: bright white, no stains">
+            <canvas id="dirt" aria-hidden="true"></canvas>
+            <canvas id="fx" aria-hidden="true"></canvas>
+            <span class="tag b" id="tagB">Before</span><span class="tag a" id="tagA">After</span>
+            <div class="seg" role="group" aria-label="Show before or after">
+              <button type="button" id="btnB" aria-pressed="true">Before</button>
+              <button type="button" id="btnA" aria-pressed="false">After</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="kicker">Real jobs, real results</p>
+          <h2>See the <em>difference</em></h2>
+          <p class="lead">Every photo here is a home J&amp;A actually cleaned. Scroll and watch the bubbles scrub this shower clean, or tap Before and After.</p>
+          <div class="tabs" role="tablist" aria-label="Before and after photos">
+            <button role="tab" aria-selected="true" data-tab="kitchens">Kitchens</button>
+            <button role="tab" aria-selected="false" data-tab="baths">Bathrooms</button>
+            <button role="tab" aria-selected="false" data-tab="rooms">Rooms &amp; move-outs</button>
+          </div>
+          <div class="rail" id="rail" role="tabpanel"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="how">
+    <div class="wrap">
+      <p class="kicker">Easy from start to finish</p>
+      <h2>How it <em>works</em></h2>
+      <ol class="steps">
+        <li><b>Tell us what you need</b><span>Answer a few quick questions, or just call or text. It takes about a minute.</span></li>
+        <li><b>Get your free quote</b><span>Jess texts you back with a price and a time that works. No surprises.</span></li>
+        <li><b>We clean, you relax</b><span>We bring all the supplies and leave it fresh, so you come home to clean.</span></li>
+      </ol>
+      <div class="cta" style="justify-content:flex-start"><button class="btn btn-or" data-finder>Start my free quote</button></div>
+    </div>
+  </section>
+
+  <section class="sec proof reveal" id="why">
+    <div class="wrap">
+      <p class="kicker" style="color:#5FD4E0">Why J&amp;A</p>
+      <h2>A real business you can <em>count on</em></h2>
+      <p class="lead">Anyone can say they clean. J&amp;A is a registered LLC with insurance, so hosts, landlords, agents and businesses can hire with confidence.</p>
+      <div class="pgrid">
+        <div class="pg"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Insured</b><span>Certificate of insurance (COI) available for property managers and businesses.</span></div>
+        <div class="pg"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h4"/></svg>Licensed LLC</b><span>A registered business with an EIN, ready for invoices and paperwork.</span></div>
+        <div class="pg"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4H9zM7 7h10l1 14H6z"/></svg>Supplies provided</b><span>We bring everything. You don't need to buy a thing.</span></div>
+        <div class="pg"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>On your schedule</b><span>Daily, weekly, every two weeks, monthly, or just once.</span></div>
+      </div>
+      <p class="quote">"More than just a clean... it's peace of mind."<small>Jessica, owner</small></p>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="reviews">
+    <div class="wrap">
+      <p class="kicker">Happy clients</p>
+      <h2>What people <em>say</em></h2>
+      <div class="rv">
+        <div class="rph"><div class="stars" aria-hidden="true">★★★★★</div><p>Facebook review goes here.</p><b>Client name</b></div>
+        <div class="rph"><div class="stars" aria-hidden="true">★★★★★</div><p>Facebook review goes here.</p><b>Client name</b></div>
+        <div class="rph"><div class="stars" aria-hidden="true">★★★★★</div><p>Facebook review goes here.</p><b>Client name</b></div>
+      </div>
+      <div class="note"><b>Note for Russell:</b> These spots fill in with Jess's real reviews once you send them. Nothing here will be made up.</div>
+    </div>
+  </section>
+
+  <section class="sec about reveal" id="about">
+    <div class="wrap agrid">
+      <div class="photo"><img src="img/jess-august.webp" alt="Jessica and her son August on a fall hike overlooking Lake Superior"></div>
+      <div>
+        <p class="kicker">Meet the J &amp; the A</p>
+        <h2>Hi, I'm <em>Jessica</em></h2>
+        <p>I've been cleaning professionally since 2017, spent two years managing cleaning teams, and opened J&amp;A Cleaning in 2022. The "A" is my son, August.</p>
+        <p>When you hire J&amp;A, you're not just paying for time in your home. You're hiring years of hands-on experience, reliability and real accountability.</p>
+        <ul class="facts">
+          <li><b>2017</b>Cleaning since</li>
+          <li><b>2022</b>J&amp;A opened</li>
+          <li><b>Insured</b>COI on request</li>
+        </ul>
+        <div class="note"><b>Note for Jess:</b> This uses the photo of you and August. If you'd rather use a different photo or leave it out, just say so.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="area">
+    <div class="wrap">
+      <p class="kicker">Where we clean</p>
+      <h2>Houghton &amp; <em>Keweenaw</em> counties</h2>
+      <ul class="towns">
+        <li>Houghton</li><li>Hancock</li><li>Calumet</li><li>Laurium</li><li>Lake Linden</li><li>Hubbell</li><li>Chassell</li><li>Dollar Bay</li><li>South Range</li><li>Mohawk</li><li>Eagle River</li><li>Eagle Harbor</li><li>Copper Harbor</li>
+      </ul>
+      <p class="lead" style="font-size:16px">Somewhere nearby that's not listed? Ask anyway.</p>
+
+      <h2 style="margin-top:56px">Questions</h2>
+      <div class="faq">
+        <details><summary>How much does a cleaning cost?</summary><p>Every home is different, so Jess quotes each job. Tell us about your place with the quote finder and she'll text you a price, free.</p></details>
+        <details><summary>Do you bring your own supplies?</summary><p>Yes. We bring everything needed for the job.</p></details>
+        <details><summary>Are you insured?</summary><p>Yes. J&amp;A Cleaning is a registered LLC and carries insurance. We can send a certificate of insurance (COI) if your property manager or business needs one.</p></details>
+        <details><summary>Do you do one-time cleans?</summary><p>Yes. Deep cleans, move-outs, and getting a place ready to list are all one-time jobs we do. Regular cleanings can be daily, weekly, every two weeks or monthly.</p></details>
+        <details><summary>Do you clean Airbnbs and rentals?</summary><p>Yes, including turnovers between guests, laundry and linens, and getting a property reset and ready.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec final reveal">
+    <div class="wrap">
+      <h2>Ready for a <em>cleaner</em> place?</h2>
+      <p class="lead" style="margin-inline:auto">It takes about a minute. Jess will text you back with a free quote.</p>
+      <div class="cta"><button class="btn btn-or" data-finder>Get my free quote</button><a class="btn btn-ghost" href="tel:+19063707765">Call or text <span class="nowrap">(906) 370-7765</span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 J&amp;A Cleaning LLC · Houghton, Michigan · <span class="nowrap">(906) 370-7765</span></span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<div class="bbar" id="bbar">
+  <a class="btn btn-ghost" href="tel:+19063707765">Call / text</a>
+  <button class="btn btn-or" data-finder>Free quote</button>
+</div>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-k">
+    <div class="sh-head">
+      <button class="round" id="sh-back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ttl"><p class="k" id="sh-k">Free quote</p><p class="s" id="sh-s"></p></div>
+      <button class="round" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="prog"><div id="sh-prog"></div></div>
+    <div class="sh-body" id="sh-body"></div>
+    <div class="sh-foot" id="sh-foot"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+var PHONE='+19063707765', PHONE_TXT='(906) 370-7765', EMAIL='jacleans1@gmail.com';
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var IC={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+ bldg:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+ sign:'<path d="M4 21V5M4 5h14l-2 4 2 4H4"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ basket:'<path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+ paw:'<circle cx="7" cy="10" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3z"/>',
+ cabin:'<path d="M2 12l10-8 10 8M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+ apt:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>',
+ shop:'<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18"/><path d="M9 20v-6h6v6"/>'};
+function svg(k,s){return '<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';}
+
+/* ---------- who we clean for ---------- */
+var WHO=[
+ {k:'home',t:'My home',d:'Regular cleaning, a deep clean, or a one-time refresh',img:'card-home'},
+ {k:'move',t:"I'm moving",d:'Move-out or move-in cleaning, empty or still packed',img:'card-move'},
+ {k:'str',t:'Airbnb or vacation rental',d:'Turnovers between guests, laundry and linens',img:'card-str'},
+ {k:'rental',t:'Landlord or property manager',d:'Between tenants, apartments and long-term rentals',img:'card-rental'},
+ {k:'sell',t:'Selling a home',d:'For real estate agents and sellers: listing-ready',img:'card-sell'},
+ {k:'biz',t:'Business or office',d:'Offices, shops and workspaces, on your schedule',icon:'brief'},
+ {k:'laundry',t:'Laundry service',d:'Wash, dry and fold, or linens for rentals',icon:'basket'}];
+document.getElementById('who-cards').innerHTML=WHO.map(function(w){
+ return '<button class="wcard" data-start="'+w.k+'">'+(w.img?'<div class="ph" style="background-image:url(img/'+w.img+'.webp)"></div>':'<div class="ic">'+svg(w.icon,44)+'</div>')+
+ '<div class="tx"><b>'+w.t+'</b><span>'+w.d+'</span><i>Get a quote →</i></div></button>';}).join('');
+
+/* ---------- before / after gallery ---------- */
+var PAIRS={
+ kitchens:[['oven','s','Oven, burnt-on grease'],['stove-nook','s','Behind the stove'],['fridge','h','Fridge'],['kitchen-door3','h','Kitchen reset'],['cabin-kitchen','h','Camp kitchen']],
+ baths:[['jetted-tub','s','Jetted tub'],['bath-round','s','Bathroom'],['toilet-greenwall','s','Toilet']],
+ rooms:[['bedroom-brown','s','Bedroom move-out'],['bedroom-blue','s','Packed-up bedroom'],['porch','s','Porch carpet'],['shed','h','Workshop']]};
+var rail=document.getElementById('rail');
+function renderPairs(tab){
+ rail.innerHTML=PAIRS[tab].map(function(p,i){
+  var a='img/'+p[0]+'-after.webp', b='img/'+p[0]+'-before.webp';
+  if(p[1]==='s') return '<div class="pair"><div class="cmp" style="--x:50%"><img src="'+a+'" alt="'+p[2]+', after" loading="lazy"><img class="bf" src="'+b+'" alt="'+p[2]+', before" loading="lazy"><span class="mini b">Before</span><span class="mini a">After</span><div class="hd"></div><input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after: '+p[2]+'"></div><p>'+p[2]+'</p></div>';
+  return '<div class="pair"><div class="cmp hl"><img src="'+a+'" alt="'+p[2]+', after" loading="lazy"><img class="bf" src="'+b+'" alt="'+p[2]+', before" loading="lazy"><span class="mini a">After</span><button class="hold" type="button">Hold to see before</button></div><p>'+p[2]+'</p></div>';
+ }).join('');
+ rail.scrollLeft=0;
+}
+rail.addEventListener('input',function(e){if(e.target.type==='range')e.target.parentNode.style.setProperty('--x',e.target.value+'%');});
+function holdOn(btn,on){var c=btn.closest('.cmp');c.classList.toggle('show',on);btn.textContent=on?'Before':'Hold to see before';}
+rail.addEventListener('pointerdown',function(e){var b=e.target.closest('.hold');if(b){e.preventDefault();holdOn(b,true);b.setPointerCapture&&b.setPointerCapture(e.pointerId);}});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){rail.addEventListener(ev,function(e){var b=e.target.closest&&e.target.closest('.hold');if(b)holdOn(b,false);});});
+rail.addEventListener('keydown',function(e){var b=e.target.closest('.hold');if(b&&(e.key===' '||e.key==='Enter')){e.preventDefault();holdOn(b,true);}});
+rail.addEventListener('keyup',function(e){var b=e.target.closest('.hold');if(b)holdOn(b,false);});
+document.querySelectorAll('[data-tab]').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===t));});renderPairs(t.dataset.tab);});});
+renderPairs('kitchens');
+
+/* ---------- bubble scrub ---------- */
+(function(){
+ var scrub=document.getElementById('scrub'),dirt=document.getElementById('dirt'),fx=document.getElementById('fx');
+ var dctx=dirt.getContext('2d'),fctx=fx.getContext('2d');
+ var tagB=document.getElementById('tagB'),tagA=document.getElementById('tagA'),btnB=document.getElementById('btnB'),btnA=document.getElementById('btnA');
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var dirty=new Image(),W=0,H=0,stamps=[],p=0,shown=-1,mode='scroll',anim=null,holdY=0,bubbles=[],sparkles=[],fxOn=false,done=false,lastK=0;
+ function rnd(s){return function(){s=(s*16807)%2147483647;return(s-1)/2147483646;};}
+ function size(){var r=scrub.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;[dirt,fx].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);});dctx.setTransform(dpr,0,0,dpr,0,0);fctx.setTransform(dpr,0,0,dpr,0,0);
+  var R=rnd(7),rows=8,rad=W*.16;stamps=[];for(var i=0;i<rows;i++){var y=(i+.5)*H/rows,ltr=i%2===0;for(var j=0;j<=14;j++){var t=j/14,x=(ltr?t:1-t)*(W+rad)-rad/2;stamps.push({x:x+(R()-.5)*rad*.5,y:y+(R()-.5)*rad*.6+Math.sin(t*Math.PI*3)*rad*.25,r:rad*(.85+R()*.4)});}}shown=-1;draw();}
+ function cover(img){var iw=img.naturalWidth,ih=img.naturalHeight;if(!iw)return;var s=Math.max(W/iw,H/ih),w=iw*s,h=ih*s;dctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);}
+ function draw(){if(!dirty.complete||!W)return;var k=p*stamps.length;if(Math.abs(k-shown)<.01)return;shown=k;dctx.globalCompositeOperation='source-over';dctx.clearRect(0,0,W,H);
+  if(p<.995){cover(dirty);dctx.globalCompositeOperation='destination-out';var f=Math.floor(k);for(var i=0;i<=f&&i<stamps.length;i++){var s=stamps[i],a=i<f?1:k-f;if(a<=0)continue;var g=dctx.createRadialGradient(s.x,s.y,s.r*.35,s.x,s.y,s.r);g.addColorStop(0,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');dctx.fillStyle=g;dctx.beginPath();dctx.arc(s.x,s.y,s.r,0,7);dctx.fill();}}
+  tagB.style.opacity=String(Math.max(0,1-p*1.6));tagA.style.opacity=String(Math.max(0,(p-.4)*1.7));var af=p>=.5;btnA.setAttribute('aria-pressed',String(af));btnB.setAttribute('aria-pressed',String(!af));}
+ function spawn(k,n){if(reduce||!stamps.length)return;for(var i=0;i<n;i++){var s=stamps[Math.min(stamps.length-1,Math.max(0,Math.floor(k)-Math.floor(Math.random()*3)))];bubbles.push({x:s.x+(Math.random()-.5)*s.r*1.4,y:s.y+(Math.random()-.5)*s.r*1.1,r:3+Math.random()*Math.random()*26,vx:(Math.random()-.5)*.6,vy:-(.3+Math.random()*1.1),life:0,max:50+Math.random()*60,h:Math.random()});}if(bubbles.length>220)bubbles.splice(0,bubbles.length-220);run();}
+ function bub(b,al){var g=fctx.createRadialGradient(b.x-b.r*.3,b.y-b.r*.35,b.r*.05,b.x,b.y,b.r);g.addColorStop(0,'rgba(255,255,255,'+.85*al+')');g.addColorStop(.25,'rgba(255,255,255,'+.12*al+')');g.addColorStop(.8,(b.h<.5?'rgba(120,220,235,':'rgba(255,190,220,')+.22*al+')');g.addColorStop(1,'rgba(255,255,255,'+.55*al+')');fctx.fillStyle=g;fctx.beginPath();fctx.arc(b.x,b.y,b.r,0,7);fctx.fill();fctx.strokeStyle='rgba(255,255,255,'+.75*al+')';fctx.lineWidth=1;fctx.stroke();}
+ function star(s,al){var r=s.r;fctx.fillStyle='rgba(255,255,255,'+al+')';fctx.beginPath();fctx.moveTo(s.x,s.y-r);fctx.quadraticCurveTo(s.x,s.y,s.x+r,s.y);fctx.quadraticCurveTo(s.x,s.y,s.x,s.y+r);fctx.quadraticCurveTo(s.x,s.y,s.x-r,s.y);fctx.quadraticCurveTo(s.x,s.y,s.x,s.y-r);fctx.fill();}
+ function run(){if(fxOn)return;fxOn=true;requestAnimationFrame(tick);}
+ function tick(){fctx.clearRect(0,0,W,H);bubbles=bubbles.filter(function(b){b.life++;b.x+=b.vx+Math.sin(b.life*.08)*.3;b.y+=b.vy;return b.life<b.max;});bubbles.forEach(function(b){var t=b.life/b.max;bub(b,t<.15?t/.15:1-Math.pow(t,3));});sparkles=sparkles.filter(function(s){s.life++;return s.life<s.max;});sparkles.forEach(function(s){if(s.life>0)star(s,Math.sin(s.life/s.max*Math.PI));});if(bubbles.length||sparkles.length)requestAnimationFrame(tick);else{fxOn=false;fctx.clearRect(0,0,W,H);}}
+ function setP(np){np=Math.max(0,Math.min(1,np));var k=np*stamps.length;if(Math.floor(k)!==Math.floor(lastK))spawn(k,np>p?11:4);lastK=k;p=np;draw();
+  if(p>=.995&&!done){done=true;if(!reduce){for(var i=0;i<9;i++)sparkles.push({x:W*(.12+Math.random()*.76),y:H*(.1+Math.random()*.7),r:6+Math.random()*10,life:-i*4,max:40});run();}}if(p<.6)done=false;}
+ function sp(){var r=scrub.getBoundingClientRect(),vh=window.innerHeight,st=vh*.85,en=vh*.18;return(st-r.top)/(st-en);}
+ function onScroll(){if(mode!=='scroll'){if(Math.abs(window.scrollY-holdY)>90){mode='scroll';to(sp());}return;}if(!anim)setP(sp());}
+ function to(t){t=Math.max(0,Math.min(1,t));if(anim)cancelAnimationFrame(anim.id);var f=p,t0=performance.now(),dur=reduce?1:750*Math.max(.25,Math.abs(t-f));anim={id:0};(function step(now){var q=Math.min(1,(now-t0)/dur),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;setP(f+(t-f)*e);if(q<1)anim.id=requestAnimationFrame(step);else anim=null;})(t0);}
+ btnB.addEventListener('click',function(){mode='b';holdY=window.scrollY;to(0);});
+ btnA.addEventListener('click',function(){mode='a';holdY=window.scrollY;to(1);});
+ dirty.onload=function(){shown=-1;draw();};dirty.src='img/shower-stall-before.webp';
+ window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',function(){size();onScroll();});
+ size();p=Math.max(0,Math.min(1,sp()));lastK=p*stamps.length;draw();
+})();
+
+/* ---------- slim bar + bottom bar + reveal ---------- */
+var bar=document.getElementById('bar'),bbar=document.getElementById('bbar'),lastY=0;
+window.addEventListener('scroll',function(){var y=window.scrollY,past=y>window.innerHeight*.7;bar.classList.toggle('on',past&&(y<lastY||y<window.innerHeight*1.2));var nearEnd=y+window.innerHeight>document.body.scrollHeight-260;bbar.classList.toggle('on',y>window.innerHeight*.6&&!nearEnd);lastY=y;},{passive:true});
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+
+/* ---------- quote finder ---------- */
+var O=function(v,t,d,ic,pop){return{v:v,t:t,d:d,ic:ic,pop:pop};};
+var Q={
+ who:{h:'What can we help with?',s:'Pick the one that fits best.',one:true,opts:WHO.map(function(w){return O(w.k,w.t,w.d,w.icon||{home:'home',move:'box',str:'key',rental:'bldg',sell:'sign'}[w.k]);})},
+ place:{h:'What kind of place is it?',one:true,opts:[O('House','House',null,'home'),O('Apartment or condo','Apartment or condo',null,'apt'),O('Cabin or camp','Cabin or camp',null,'cabin'),O('Mobile home','Mobile home',null,'home')]},
+ beds:{h:'How many bedrooms?',one:true,two:true,opts:[O('Studio or 1','Studio or 1'),O('2','2'),O('3','3'),O('4 or more','4 or more')]},
+ baths:{h:'How many bathrooms?',one:true,two:true,opts:[O('1','1'),O('1.5 or 2','1.5 or 2'),O('2.5 or 3','2.5 or 3'),O('More than 3','More than 3')]},
+ often:{h:'How often would you like cleaning?',s:'Regular cleanings keep it easy, and usually cost less each visit.',one:true,opts:[O('Every 2 weeks','Every 2 weeks','The sweet spot for most homes','cal','Most popular'),O('Weekly','Weekly','Always company-ready','cal'),O('Monthly','Monthly','A good reset each month','cal'),O('Just once','Just once','A one-time or deep clean','spark')]},
+ state:{h:'How does it look right now?',s:'No judgment. It just helps Jess plan the right amount of time.',one:true,opts:[O('Pretty tidy','Pretty tidy','Just needs a good regular clean'),O("It's been a while","It's been a while",'Some build-up in the kitchen and bathrooms'),O('Needs a deep clean','Needs a deep clean','Top to bottom, the works')]},
+ side:{h:'Are you moving out or moving in?',one:true,opts:[O('Moving out','Moving out','Get it ready for the landlord or new owners','box'),O('Moving in','Moving in','Start fresh in your new place','home'),O('Both','Both','Clean the old place and the new one','spark')]},
+ empty:{h:'Will it be empty when we clean?',one:true,opts:[O('Yes, empty','Yes, empty'),O('Partly packed','Partly packed'),O('Not yet','Not yet, still lived in')]},
+ movedate:{h:'When do you need it done?',type:'date',label:'Move date (or best guess)'},
+ turn:{h:'How often do guests check out?',one:true,opts:[O('After every checkout','After every checkout','Turnovers between each stay','key','Most popular'),O('A few times a month','A few times a month',null,'cal'),O('Weekly','Weekly',null,'cal'),O('Just once','Just once','A deep clean or seasonal reset','spark')]},
+ units:{h:'How many properties or units?',one:true,two:true,opts:[O('1','1'),O('2 to 3','2 to 3'),O('4 to 9','4 to 9'),O('10 or more','10 or more')]},
+ llneed:{h:'What do you need?',one:true,opts:[O('Between tenants','Between tenants','Turn units over after move-out','box'),O('Regular cleaning','Regular cleaning','Common areas, hallways or furnished units','cal'),O('Both','Both')]},
+ role:{h:'Are you the agent or the seller?',one:true,two:true,opts:[O('Real estate agent','Real estate agent'),O('Home seller','Home seller')]},
+ sellneed:{h:'What do you need?',s:'Pick all that apply.',opts:[O('Before listing photos','Before listing photos','Deep clean so it shines in the pictures','spark','Most popular'),O('Before showings or an open house','Before showings or an open house','A quick refresh so it stays show-ready','cal'),O('After closing','After closing','Ready for the new owners','home')]},
+ biztype:{h:'What kind of space is it?',one:true,opts:[O('Office','Office',null,'brief'),O('Shop or store','Shop or store',null,'shop'),O('Other workspace','Other workspace','Studio, clinic, church, garage and more','bldg')]},
+ bizsize:{h:'About how big is it?',one:true,opts:[O('Small','Small','A few rooms'),O('Medium','Medium','A full floor or suite'),O('Large','Large','Multiple floors or a big open space')]},
+ bizoften:{h:'How often?',one:true,opts:[O('Daily','Daily'),O('A few times a week','A few times a week'),O('Weekly','Weekly'),O('Every 2 weeks','Every 2 weeks'),O('Monthly','Monthly'),O('Just once','Just once')]},
+ bizwhen:{h:'When should we clean?',one:true,two:true,opts:[O('After hours','After hours'),O('During the day','During the day'),O('Either is fine','Either is fine')]},
+ loads:{h:'What do you need washed?',opts:[O('Everyday clothes','Everyday clothes',null,'basket'),O('Sheets and towels','Sheets and towels',null,'basket'),O('Rental linens','Rental linens','For Airbnbs and rentals','key')]},
+ laoften:{h:'How often?',one:true,opts:[O('Weekly','Weekly'),O('Every 2 weeks','Every 2 weeks'),O('Just once','Just once')]},
+ pets:{h:'Any pets in the home?',s:'Totally fine. It just helps with planning (and pet hair).',one:true,two:true,opts:[O('No pets','No pets'),O('Dog','Dog'),O('Cat','Cat'),O('Dog and cat','Dog and cat')]},
+ extras:{h:'Anything extra?',s:'Add any of these to your clean. Jess will include them in your quote.',opts:null},
+ when:{h:'When would you like to start?',one:true,two:true,opts:[O('As soon as possible','As soon as possible'),O('Within 2 weeks','Within 2 weeks'),O('This month','This month'),O('Just getting prices','Just getting prices')]},
+ contact:{h:'Where should Jess send your quote?',type:'contact'}
+};
+var EX={
+ fridge:['Inside the fridge and freezer','We empty, wipe and clean every shelf'],
+ oven:['Inside the oven','Burnt-on grease and racks'],
+ cabinets:['Inside cabinets and drawers','Great for move-outs'],
+ detail:['Kitchen and bathroom detailing','Grout, fixtures, build-up, the extra scrub'],
+ laundry:['Laundry and linens','Wash, dry, fold and make the beds'],
+ reset:['Property prep and reset','Beds made, towels set, everything staged']};
+var EXFOR={home:[['detail','Popular for first cleans'],['fridge'],['oven'],['laundry']],move:[['fridge','Landlords check this first'],['oven','Landlords check this first'],['cabinets','Popular for moves'],['detail']],str:[['laundry','Most hosts add this'],['reset','Guest-ready touches'],['fridge'],['detail']],rental:[['fridge','Popular for turnovers'],['oven'],['cabinets'],['detail']],sell:[['detail','Shines in photos'],['fridge'],['oven'],['reset','Staged for showings']],biz:[['detail']]};
+var PATHS={
+ home:['place','beds','baths','often','state','pets','extras','when','contact'],
+ move:['side','place','beds','baths','empty','extras','movedate','contact'],
+ str:['place','beds','baths','turn','units','extras','when','contact'],
+ rental:['llneed','units','place','beds','extras','when','contact'],
+ sell:['role','sellneed','place','beds','baths','extras','when','contact'],
+ biz:['biztype','bizsize','bizoften','bizwhen','extras','when','contact'],
+ laundry:['loads','laoften','when','contact']};
+var LABEL={place:'Place',beds:'Bedrooms',baths:'Bathrooms',often:'How often',state:'Right now',side:'Moving',empty:'Empty?',movedate:'Move date',turn:'Turnovers',units:'Properties',llneed:'Needs',role:'I am a',sellneed:'Needs',biztype:'Space',bizsize:'Size',bizoften:'How often',bizwhen:'Clean',loads:'Laundry',laoften:'How often',pets:'Pets',extras:'Extras',when:'Start'};
+var WHOT={};WHO.forEach(function(w){WHOT[w.k]=w.t;});
+
+var sheet=document.getElementById('sheet'),body=document.getElementById('sh-body'),foot=document.getElementById('sh-foot'),prog=document.getElementById('sh-prog'),sub=document.getElementById('sh-s'),back=document.getElementById('sh-back'),lastFocus=null;
+var S;
+function fresh(who){return{who:who||null,i:0,a:{},nudge:false,contact:{name:'',town:'',how:'Text',notes:''}};}
+function steps(){return S.who?['who'].concat(PATHS[S.who]):['who'];}
+function cur(){return steps()[S.i];}
+function optsFor(k){if(k==='extras')return EXFOR[S.who].map(function(x){return O(x[0],EX[x[0]][0],EX[x[0]][1],null,x[1]);});return Q[k].opts;}
+function val(k){return S.a[k];}
+function render(){
+ var st=steps(),k=cur(),q=Q[k],n=S.who?st.length:8;
+ var isSum=k==='summary';
+ prog.style.width=(isSum?100:Math.round((S.i)/(n)*100))+'%';
+ back.style.visibility=S.i>0?'visible':'hidden';
+ sub.textContent=isSum?'Ready to send':(S.who?'Step '+(S.i+1)+' of '+st.length+' · '+WHOT[S.who]:'About a minute');
+ if(isSum){renderSum();return;}
+ var h='<h3>'+esc(q.h)+'</h3>'+(q.s?'<p class="sub">'+esc(q.s)+'</p>':'');
+ if(q.type==='date'){h+='<div class="fld"><label for="f-date">'+q.label+'</label><input id="f-date" type="date" value="'+esc(val(k)||'')+'"></div><button class="opt" data-v="Not sure yet" aria-pressed="'+(val(k)==='Not sure yet')+'"><span class="ot"><b>Not sure yet</b></span></button>';}
+ else if(q.type==='contact'){var c=S.contact;h+='<div class="fld"><label for="f-name">Your name</label><input id="f-name" autocomplete="given-name" value="'+esc(c.name)+'"></div>'+
+  '<div class="fld"><label for="f-town">Town</label><select id="f-town">'+['','Houghton','Hancock','Calumet','Laurium','Lake Linden','Hubbell','Chassell','Dollar Bay','South Range','Mohawk','Eagle River','Eagle Harbor','Copper Harbor','Somewhere else'].map(function(t){return '<option'+(t===c.town?' selected':'')+' value="'+t+'">'+(t||'Pick your town')+'</option>';}).join('')+'</select></div>'+
+  '<div class="fld"><label for="f-notes">Anything else Jess should know? <span style="font-weight:400;color:var(--soft)">(optional)</span></label><textarea id="f-notes" placeholder="Gate code, problem spots, best days...">'+esc(c.notes)+'</textarea></div>';}
+ else{var multi=!q.one,os=optsFor(k),cur_=val(k)||(multi?[]:null);
+  h+='<div class="opts'+(q.two?' two':'')+'">'+os.map(function(o){var on=multi?cur_.indexOf(o.v)>-1:cur_===o.v;
+   return '<button class="opt" data-v="'+esc(o.v)+'" aria-pressed="'+on+'">'+(o.ic?'<span class="oi">'+svg(o.ic,20)+'</span>':'')+'<span class="ot"><b>'+esc(o.t)+'</b>'+(o.d?'<span>'+esc(o.d)+'</span>':'')+(o.pop?'<span class="pop">'+esc(o.pop)+'</span>':'')+'</span>'+(multi?'<span class="ck"></span>':'')+'</button>';}).join('')+'</div>';}
+ body.innerHTML=h;body.scrollTop=0;
+ var ready=q.type==='contact'?!!S.contact.name.trim():(q.type==='date'?!!val(k):(!q.one||!!val(k)));
+ var lbl=q.type==='contact'?'See my quote request':(!q.one&&q.type!=='date'?((val(k)||[]).length?'Next':'Skip'):'Next');
+ foot.innerHTML=(q.one&&q.type!=='date'&&q.type!=='contact')?'':'<button class="btn btn-or" id="f-next"'+(ready?'':' disabled')+'>'+lbl+'</button>';
+ var fe=body.querySelector('input,select,textarea');
+ if(q.type==='contact'){['f-name','f-town','f-notes'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('input',function(){S.contact={name:document.getElementById('f-name').value,town:document.getElementById('f-town').value,how:'Text',notes:document.getElementById('f-notes').value};var nb=document.getElementById('f-next');if(nb)nb.disabled=!S.contact.name.trim();});});}
+ if(q.type==='date'){document.getElementById('f-date').addEventListener('input',function(e){S.a[k]=e.target.value;var nb=document.getElementById('f-next');nb.disabled=!e.target.value;body.querySelector('.opt').setAttribute('aria-pressed','false');});}
+}
+function fmtDate(v){if(!v||v==='Not sure yet')return v;var d=new Date(v+'T12:00');return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
+function recText(){var a=S.a;
+ if(S.who==='home'){if(a.often==='Just once')return['A deep clean to start','We\'ll plan a top-to-bottom clean so everything gets caught up at once.'];
+  return['Start with a deep clean, then '+a.often.toLowerCase(),(a.state==='Pretty tidy'?'Your first visit sets the standard, then ':'The first visit catches up the build-up, then ')+a.often.toLowerCase()+' visits keep it that way, and they go quicker.'];}
+ if(S.who==='move')return['A full move-'+(a.side==='Moving in'?'in':'out')+' clean','Kitchen, bathrooms, floors and every surface'+((a.extras||[]).length?', plus your extras':'')+'. Book early, move dates fill up fast.'];
+ if(S.who==='str')return['Turnovers between guests','Cleaned, reset and ready for the next check-in'+((a.extras||[]).indexOf('laundry')>-1?', with linens washed and beds made.':'.')];
+ if(S.who==='rental')return['Unit turnovers you can count on','Insured, with a COI for your records, so units are rent-ready between tenants.'];
+ if(S.who==='sell')return['Listing-ready, inside and out','A deep clean so it shines in photos and stays show-ready for buyers.'];
+ if(S.who==='biz')return['A clean workspace, '+(a.bizoften||'').toLowerCase(),'Scheduled '+(a.bizwhen==='During the day'?'during the day':'around your hours')+', insured, with a COI if you need one.'];
+ return['Laundry, done for you','Washed, dried and folded.'];}
+function nudgeFor(){var a=S.a;
+ if(S.who==='home'&&a.often==='Just once')return['Want to keep it this clean?','Ask Jess for every-2-weeks pricing too. Regular visits usually cost less each time.'];
+ if(S.who==='move'&&a.side!=='Both')return[a.side==='Moving out'?'Need your new place cleaned too?':'Need your old place cleaned too?','Get both done in one quote.'];
+ if(S.who==='sell'&&(a.sellneed||[]).indexOf('Before showings or an open house')<0)return['Keep it show-ready','Add a quick refresh before showings or the open house.'];
+ if(S.who==='str'&&(a.extras||[]).indexOf('laundry')<0)return['Add laundry and linens?','Most hosts have us wash linens and make the beds so turnovers are one less thing.'];
+ if(S.who==='rental')return['Want a COI sent over?','Jess can email a certificate of insurance for your records.'];
+ return null;}
+function lines(){var out=[],a=S.a;PATHS[S.who].forEach(function(k){if(k==='contact')return;var v=a[k];if(v==null||(Array.isArray(v)&&!v.length))return;if(k==='extras')v=v.map(function(x){return EX[x][0];}).join(', ');else if(Array.isArray(v))v=v.join(', ');else if(k==='movedate')v=fmtDate(v);out.push([LABEL[k],v]);});return out;}
+function message(){var a=S.a,c=S.contact,L=lines(),nd=nudgeFor();
+ var m='Hi Jess! I\'d like a quote from the website.\n\n'+WHOT[S.who]+'\n'+L.map(function(l){return '- '+l[0]+': '+l[1];}).join('\n');
+ if(S.nudge&&nd)m+='\n- Also: '+nd[0].replace(/\?$/,'');
+ if(c.town)m+='\n- Town: '+c.town;if(c.notes.trim())m+='\n- Notes: '+c.notes.trim();
+ m+='\n\nThanks! '+c.name.trim();return m;}
+function renderSum(){var r=recText(),nd=nudgeFor(),L=lines();
+ body.innerHTML='<h3>Nice, '+esc(S.contact.name.trim().split(' ')[0])+'! Here\'s your request.</h3><p class="sub">Send it to Jess and she\'ll text you back with a free quote.</p>'+
+ '<div class="rec"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p></div>'+
+ '<dl class="sum"><div><dt>Cleaning for</dt><dd>'+esc(WHOT[S.who])+'</dd></div>'+L.map(function(l){return '<div><dt>'+esc(l[0])+'</dt><dd>'+esc(l[1])+'</dd></div>';}).join('')+(S.contact.town?'<div><dt>Town</dt><dd>'+esc(S.contact.town)+'</dd></div>':'')+'</dl>'+
+ (nd?'<button class="nudge" id="nudge" aria-pressed="'+S.nudge+'"><span class="ck"></span><span><b>'+esc(nd[0])+'</b><span>'+esc(nd[1])+'</span></span></button>':'')+
+ '<p class="next">What happens next: Jess reads every request herself and usually replies the same day.</p>';
+ var nb=document.getElementById('nudge');if(nb)nb.addEventListener('click',function(){S.nudge=!S.nudge;nb.setAttribute('aria-pressed',String(S.nudge));setLinks();});
+ foot.innerHTML='<a class="btn btn-or" id="go-text"><span class="phone-show">Text this to Jess</span><span class="desk-show">Email this to Jess</span></a>'+
+ '<a class="btn btn-ghost" id="go-alt"><span class="phone-show">Or call Jess</span><span class="desk-show">Copy my request</span></a><div class="copied" id="copied" aria-live="polite"></div>';
+ setLinks();}
+function setLinks(){var m=message(),t=document.getElementById('go-text'),al=document.getElementById('go-alt');
+ var desk=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ if(desk){t.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Quote request: '+WHOT[S.who])+'&body='+encodeURIComponent(m);al.removeAttribute('href');al.onclick=function(){var d=document.getElementById('copied');(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){d.textContent='Copied! Paste it in a text or email to '+PHONE_TXT+'.';},function(){d.textContent='Text '+PHONE_TXT+' or email '+EMAIL;});};}
+ else{t.href='sms:'+PHONE+'?&body='+encodeURIComponent(m);al.href='tel:'+PHONE;al.onclick=null;}}
+function go(dir){var st=steps();S.i=Math.max(0,S.i+dir);if(S.i>=st.length){S.i=st.length;}
+ render2();}
+function render2(){var st=steps();if(S.i>=st.length){prog.style.width='100%';back.style.visibility='visible';sub.textContent='Ready to send';renderSum();return;}render();}
+body.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;var k=cur(),q=Q[k],v=b.dataset.v;
+ if(k==='who'){S.who=v;S.a={};S.i=1;render2();return;}
+ if(q.type==='date'){S.a[k]=v;var di=document.getElementById('f-date');if(di)di.value='';setTimeout(function(){go(1);},160);b.setAttribute('aria-pressed','true');return;}
+ if(q.one){S.a[k]=v;body.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});setTimeout(function(){go(1);},170);return;}
+ var arr=S.a[k]||[];var i=arr.indexOf(v);if(i>-1)arr.splice(i,1);else arr.push(v);S.a[k]=arr;b.setAttribute('aria-pressed',String(i<0));var nb=document.getElementById('f-next');if(nb)nb.textContent=arr.length?'Next':'Skip';});
+foot.addEventListener('click',function(e){if(e.target.closest('#f-next'))go(1);});
+back.addEventListener('click',function(){if(S.i===1){S.who=null;S.a={};S.i=0;}else S.i=Math.max(0,S.i-1);render2();});
+function open(who){lastFocus=document.activeElement;S=fresh(who);if(who){S.i=1;S._pre=true;}sheet.hidden=false;render2();requestAnimationFrame(function(){sheet.classList.add('open');var f=sheet.querySelector('.sh-body button, .sh-body input');if(f)f.focus({preventScroll:true});});document.documentElement.style.overflow='hidden';}
+function close(){sheet.classList.remove('open');document.documentElement.style.overflow='';setTimeout(function(){sheet.hidden=true;if(lastFocus)lastFocus.focus();},320);}
+document.addEventListener('click',function(e){var s=e.target.closest('[data-start]');if(s){open(s.dataset.start);return;}if(e.target.closest('[data-finder]'))open(null);});
+sheet.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)close();});
+})();
+</script>
