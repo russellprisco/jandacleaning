@@ -35,13 +35,23 @@ h2 em{color:var(--teal-d)}
 .bar .btn{min-height:46px;padding:0 18px;font-size:15px}
 
 /* hero */
-.hero{padding-block:36px 56px;text-align:center;background:radial-gradient(circle at 15% 10%,#E9F8FA 0,transparent 45%),radial-gradient(circle at 90% 30%,#E9F8FA 0,transparent 40%)}
+.hero{position:relative;overflow:hidden;padding-block:36px 0;text-align:center;background:linear-gradient(#F7FBFC,#E4F5F8)}
+.hero .wrap{position:relative;z-index:1}
+.suds{position:relative;height:120px;margin-top:20px}
+.suds svg.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
+.suds i{position:absolute;bottom:20px;border-radius:50%;border:2px solid rgba(15,163,177,.55);background:radial-gradient(circle at 32% 30%,#fff 0 18%,rgba(255,255,255,.35) 30%,rgba(226,245,247,.6) 100%);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:1}100%{transform:translateY(-150px) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.suds i{animation:none;opacity:.8}}
+.refer{background:var(--teal-dd);color:#fff;font-size:14.5px;text-align:center;padding:9px max(16px,env(safe-area-inset-right,0px)) 9px max(16px,env(safe-area-inset-left,0px))}
+.refer b{color:#FFD08A}
 .hero .logo{width:min(400px,86%);margin:0 auto}
 .hero h1{font:700 clamp(28px,5.4vw,46px)/1.12 "Playfair Display",Georgia,serif;margin:30px auto 0;max-width:15em}
 .hero p{color:var(--soft);font-size:18px;max-width:31em;margin:14px auto 0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
 .cta .btn{flex:1 1 260px;max-width:340px}
-.chips{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:24px;padding:0;list-style:none;font-weight:600;font-size:15px;color:var(--ink2)}
+.chips{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 22px;justify-content:center;margin:24px auto 0;padding:0;list-style:none;font-weight:600;font-size:15px;color:var(--ink2);text-align:left}
+@media(min-width:760px){.chips{grid-template-columns:repeat(4,max-content)}}
+@media(max-width:380px){.chips{grid-template-columns:max-content}}
 .chips li{display:flex;align-items:center;gap:7px}
 .chips svg{color:var(--teal)}
 
@@ -214,6 +224,16 @@ h2 em{color:var(--teal-d)}
 .next{font-size:14.5px;color:var(--soft);margin:0 0 6px}
 .phone-show{display:inline}.desk-show{display:none}
 @media(hover:hover) and (pointer:fine){.phone-show{display:none}.desk-show{display:inline}}
+details.ans{border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:0 0 6px}
+details.ans summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:15px;color:var(--teal-dd)}
+details.ans .sum{border:0;background:none;padding:0;margin:0 0 8px}
+.qs{margin:0;text-align:center;font-size:15px;color:var(--soft)}
+.qs a{font-weight:700;color:var(--teal-dd)}
+.thx{text-align:center;padding:10px 4px}
+.thx-ic{width:68px;height:68px;border-radius:50%;background:var(--bub);color:var(--teal-d);display:grid;place-items:center;margin:4px auto 12px}
+.thx p{margin:6px 0 14px;color:var(--soft)}
+.mini-steps{text-align:left;margin:0 auto 16px;padding:14px 16px 14px 36px;background:var(--bg);border:1px solid var(--line);border-radius:16px;max-width:400px;font-size:15px}
+.mini-steps li{margin:4px 0}
 .copied{font-size:14px;color:var(--teal-dd);text-align:center;min-height:20px}
 .dk{text-align:center}
 .dk p{margin:0;font-size:15px;color:var(--soft)}
@@ -243,6 +263,7 @@ h2 em{color:var(--teal-d)}
 </header>
 
 <main id="top">
+  <div class="refer">Refer a friend and you <b>both get $20 off</b> your next clean. Just have them mention your name.</div>
   <section class="hero">
     <div class="wrap">
       <img class="logo" src="img/ja-logo-stacked-light.svg" alt="J&amp;A Cleaning, Clean Spaces, Happier Places" width="400" height="231">
@@ -259,6 +280,10 @@ h2 em{color:var(--teal-d)}
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Cleaning since 2017</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Local, family-owned</li>
       </ul>
+    </div>
+    <div class="suds" aria-hidden="true">
+      <i style="left:8%;width:18px;height:18px;animation-duration:7s"></i><i style="left:16%;width:10px;height:10px;animation-duration:5.5s;animation-delay:1.2s"></i><i style="left:27%;width:26px;height:26px;animation-duration:8s;animation-delay:2.5s"></i><i style="left:40%;width:12px;height:12px;animation-duration:6s;animation-delay:.6s"></i><i style="left:55%;width:20px;height:20px;animation-duration:7.5s;animation-delay:3.1s"></i><i style="left:66%;width:9px;height:9px;animation-duration:5s;animation-delay:1.8s"></i><i style="left:77%;width:24px;height:24px;animation-duration:8.5s;animation-delay:.3s"></i><i style="left:88%;width:13px;height:13px;animation-duration:6.5s;animation-delay:2.2s"></i>
+      <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 34 C 180 70 360 0 540 26 C 720 52 900 6 1080 28 C 1260 50 1350 30 1440 24 V70 H0 Z" fill="#F7FBFC"/><g fill="#fff" stroke="rgba(15,163,177,.35)" stroke-width="1.5"><circle cx="140" cy="44" r="9"/><circle cx="168" cy="38" r="5"/><circle cx="610" cy="30" r="7"/><circle cx="1120" cy="32" r="10"/><circle cx="1150" cy="24" r="5"/></g></svg>
     </div>
   </section>
 
@@ -444,6 +469,7 @@ var WHO=[
  {k:'str',t:'Airbnb or vacation rental',d:'Turnovers between guests, laundry and linens',img:'card-str'},
  {k:'rental',t:'Landlord or property manager',d:'Between tenants, apartments and long-term rentals',img:'card-rental'},
  {k:'sell',t:'Selling a home',d:'For real estate agents and sellers: listing-ready',img:'card-sell'},
+ {k:'camp',t:'Camp or cabin opening & closing',d:'Spring opening and fall closing for Keweenaw camps',icon:'cabin'},
  {k:'biz',t:'Business or office',d:'Offices, shops and workspaces, on your schedule',icon:'brief'},
  {k:'laundry',t:'Laundry service',d:'Wash, dry and fold, or linens for rentals',icon:'basket'}];
 document.getElementById('who-cards').innerHTML=WHO.map(function(w){
@@ -520,7 +546,7 @@ var Q={
  state:{h:'How does it look right now?',s:'No judgment. It just helps Jess plan the right amount of time.',one:true,opts:[O('Pretty tidy','Pretty tidy','Just needs a good regular clean'),O("It's been a while","It's been a while",'Some build-up in the kitchen and bathrooms'),O('Needs a deep clean','Needs a deep clean','Top to bottom, the works')]},
  side:{h:'Are you moving out or moving in?',one:true,opts:[O('Moving out','Moving out','Get it ready for the landlord or new owners','box'),O('Moving in','Moving in','Start fresh in your new place','home'),O('Both','Both','Clean the old place and the new one','spark')]},
  empty:{h:'Will it be empty when we clean?',one:true,opts:[O('Yes, empty','Yes, empty'),O('Partly packed','Partly packed'),O('Not yet','Not yet, still lived in')]},
- movedate:{h:'When do you need it done?',type:'date',label:'Move date (or best guess)'},
+ movedate:{h:'When do you need it done?',type:'date',label:'Date (or best guess)'},
  turn:{h:'How often do guests check out?',one:true,opts:[O('After every checkout','After every checkout','Turnovers between each stay','key','Most popular'),O('A few times a month','A few times a month',null,'cal'),O('Weekly','Weekly',null,'cal'),O('Just once','Just once','A deep clean or seasonal reset','spark')]},
  units:{h:'How many properties or units?',one:true,two:true,opts:[O('1','1'),O('2 to 3','2 to 3'),O('4 to 9','4 to 9'),O('10 or more','10 or more')]},
  llneed:{h:'What do you need?',one:true,opts:[O('Between tenants','Between tenants','Turn units over after move-out','box'),O('Regular cleaning','Regular cleaning','Common areas, hallways or furnished units','cal'),O('Both','Both')]},
@@ -535,6 +561,7 @@ var Q={
  pets:{h:'Any pets in the home?',s:'Totally fine. It just helps with planning (and pet hair).',one:true,two:true,opts:[O('No pets','No pets'),O('Dog','Dog'),O('Cat','Cat'),O('Dog and cat','Dog and cat')]},
  extras:{h:'Anything extra?',s:'Add any of these to your clean. Jess will include them in your quote.',opts:null},
  when:{h:'When would you like to start?',one:true,two:true,opts:[O('As soon as possible','As soon as possible'),O('Within 2 weeks','Within 2 weeks'),O('This month','This month'),O('Just getting prices','Just getting prices')]},
+ campneed:{h:'What do you need?',one:true,opts:[O('Opening for the season','Opening for the season','Dust, cobwebs, mouse mess, fresh and ready','home'),O('Closing for the season','Closing for the season','Clean and shut down tidy for winter','cabin'),O('Both','Both','Open in spring, close in fall','cal','Most popular')]},
  contact:{h:'Where should Jess send your quote?',type:'contact'}
 };
 var EX={
@@ -544,8 +571,9 @@ var EX={
  detail:['Kitchen and bathroom detailing','Grout, fixtures, build-up, the extra scrub'],
  laundry:['Laundry and linens','Wash, dry, fold and make the beds'],
  reset:['Property prep and reset','Beds made, towels set, everything staged']};
-var EXFOR={home:[['detail','Popular for first cleans'],['fridge'],['oven'],['laundry']],move:[['fridge','Landlords check this first'],['oven','Landlords check this first'],['cabinets','Popular for moves'],['detail']],str:[['laundry','Most hosts add this'],['reset','Guest-ready touches'],['fridge'],['detail']],rental:[['fridge','Popular for turnovers'],['oven'],['cabinets'],['detail']],sell:[['detail','Shines in photos'],['fridge'],['oven'],['reset','Staged for showings']],biz:[['detail']]};
+var EXFOR={camp:[['fridge','Popular for openings'],['laundry','Bedding and towels'],['detail'],['oven']],home:[['detail','Popular for first cleans'],['fridge'],['oven'],['laundry']],move:[['fridge','Landlords check this first'],['oven','Landlords check this first'],['cabinets','Popular for moves'],['detail']],str:[['laundry','Most hosts add this'],['reset','Guest-ready touches'],['fridge'],['detail']],rental:[['fridge','Popular for turnovers'],['oven'],['cabinets'],['detail']],sell:[['detail','Shines in photos'],['fridge'],['oven'],['reset','Staged for showings']],biz:[['detail']]};
 var PATHS={
+ camp:['campneed','place','beds','baths','extras','movedate','contact'],
  home:['place','beds','baths','often','state','pets','extras','when','contact'],
  move:['side','place','beds','baths','empty','extras','movedate','contact'],
  str:['place','beds','baths','turn','units','extras','when','contact'],
@@ -553,7 +581,7 @@ var PATHS={
  sell:['role','sellneed','place','beds','baths','extras','when','contact'],
  biz:['biztype','bizsize','bizoften','bizwhen','extras','when','contact'],
  laundry:['loads','laoften','when','contact']};
-var LABEL={place:'Place',beds:'Bedrooms',baths:'Bathrooms',often:'How often',state:'Right now',side:'Moving',empty:'Empty?',movedate:'Move date',turn:'Turnovers',units:'Properties',llneed:'Needs',role:'I am a',sellneed:'Needs',biztype:'Space',bizsize:'Size',bizoften:'How often',bizwhen:'Clean',loads:'Laundry',laoften:'How often',pets:'Pets',extras:'Extras',when:'Start'};
+var LABEL={campneed:'Needs',place:'Place',beds:'Bedrooms',baths:'Bathrooms',often:'How often',state:'Right now',side:'Moving',empty:'Empty?',movedate:'Date',turn:'Turnovers',units:'Properties',llneed:'Needs',role:'I am a',sellneed:'Needs',biztype:'Space',bizsize:'Size',bizoften:'How often',bizwhen:'Clean',loads:'Laundry',laoften:'How often',pets:'Pets',extras:'Extras',when:'Start'};
 var WHOT={};WHO.forEach(function(w){WHOT[w.k]=w.t;});
 
 var sheet=document.getElementById('sheet'),body=document.getElementById('sh-body'),foot=document.getElementById('sh-foot'),prog=document.getElementById('sh-prog'),sub=document.getElementById('sh-s'),back=document.getElementById('sh-back'),lastFocus=null;
@@ -596,12 +624,14 @@ function recText(){var a=S.a;
  if(S.who==='rental')return['Unit turnovers you can count on','Insured, with a COI for your records, so units are rent-ready between tenants.'];
  if(S.who==='sell')return['Listing-ready, inside and out','A deep clean so it shines in photos and stays show-ready for buyers.'];
  if(S.who==='biz')return['A clean workspace, '+(a.bizoften||'').toLowerCase(),'Scheduled '+(a.bizwhen==='During the day'?'during the day':'around your hours')+', insured, with a COI if you need one.'];
+ if(S.who==='camp')return['Camp ready, then closed up right','Opened up fresh for the season'+(S.a.campneed==='Closing for the season'?'':' and closed up clean when it\'s time')+'.'];
  return['Laundry, done for you','Washed, dried and folded.'];}
 function nudgeFor(){var a=S.a;
  if(S.who==='home'&&a.often==='Just once')return['Want to keep it this clean?','Ask Jess for every-2-weeks pricing too. Regular visits usually cost less each time.'];
  if(S.who==='move'&&a.side!=='Both')return[a.side==='Moving out'?'Need your new place cleaned too?':'Need your old place cleaned too?','Get both done in one quote.'];
  if(S.who==='sell'&&(a.sellneed||[]).indexOf('Before showings or an open house')<0)return['Keep it show-ready','Add a quick refresh before showings or the open house.'];
  if(S.who==='str'&&(a.extras||[]).indexOf('laundry')<0)return['Add laundry and linens?','Most hosts have us wash linens and make the beds so turnovers are one less thing.'];
+ if(S.who==='camp'&&S.a.campneed!=='Both')return['Book both now?','Get your opening and closing on the calendar in one quote.'];
  if(S.who==='rental')return['Want a COI sent over?','Jess can email a certificate of insurance for your records.'];
  return null;}
 function lines(){var out=[],a=S.a;PATHS[S.who].forEach(function(k){if(k==='contact')return;var v=a[k];if(v==null||(Array.isArray(v)&&!v.length))return;if(k==='extras')v=v.map(function(x){return EX[x][0];}).join(', ');else if(Array.isArray(v))v=v.join(', ');else if(k==='movedate')v=fmtDate(v);out.push([LABEL[k],v]);});return out;}
@@ -610,24 +640,30 @@ function message(){var a=S.a,c=S.contact,L=lines(),nd=nudgeFor();
  if(S.nudge&&nd)m+='\n- Also: '+nd[0].replace(/\?$/,'');
  if(c.town)m+='\n- Town: '+c.town;if((c.sqft||'').trim())m+='\n- Square feet: '+c.sqft.trim();if(c.notes.trim())m+='\n- Notes: '+c.notes.trim();
  m+='\n\nThanks! '+c.name.trim();return m;}
-function renderSum(){var r=recText(),nd=nudgeFor(),L=lines();
- body.innerHTML='<h3>Nice, '+esc(S.contact.name.trim().split(' ')[0])+'! Here\'s your request.</h3><p class="sub">Send it to Jess and she\'ll get back to you about your free quote.</p>'+
+function renderSum(){var r=recText(),nd=nudgeFor(),L=lines(),first=esc(S.contact.name.trim().split(' ')[0]);
+ var desk=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ body.innerHTML='<h3>Almost done, '+first+'!</h3><p class="sub">'+(desk?'This opens an email to Jess with your answers filled in.':'This opens a text to Jess with your answers filled in. Just hit send.')+'</p>'+
  (nd?'<button class="nudge" id="nudge" aria-pressed="'+S.nudge+'"><span class="ck"></span><span><b>'+esc(nd[0])+'</b><span>'+esc(nd[1])+'</span></span></button>':'')+
  '<div class="rec"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p></div>'+
- '<dl class="sum"><div><dt>Cleaning for</dt><dd>'+esc(WHOT[S.who])+'</dd></div>'+L.map(function(l){return '<div><dt>'+esc(l[0])+'</dt><dd>'+esc(l[1])+'</dd></div>';}).join('')+(S.contact.town?'<div><dt>Town</dt><dd>'+esc(S.contact.town)+'</dd></div>':'')+((S.contact.sqft||'').trim()?'<div><dt>Square feet</dt><dd>'+esc(S.contact.sqft.trim())+'</dd></div>':'')+'</dl>'+
- '<p class="next">What happens next: Jess will reach out with any questions. For some jobs she\'ll stop by for a free walkthrough before giving an exact price.</p>';
+ '<details class="ans"><summary>Your answers ('+(L.length+1)+')</summary><dl class="sum"><div><dt>Cleaning for</dt><dd>'+esc(WHOT[S.who])+'</dd></div>'+L.map(function(l){return '<div><dt>'+esc(l[0])+'</dt><dd>'+esc(l[1])+'</dd></div>';}).join('')+(S.contact.town?'<div><dt>Town</dt><dd>'+esc(S.contact.town)+'</dd></div>':'')+((S.contact.sqft||'').trim()?'<div><dt>Square feet</dt><dd>'+esc(S.contact.sqft.trim())+'</dd></div>':'')+'</dl></details>';
  var nb=document.getElementById('nudge');if(nb)nb.addEventListener('click',function(){S.nudge=!S.nudge;nb.setAttribute('aria-pressed',String(S.nudge));setLinks();});
+ foot.innerHTML='<a class="btn btn-or" id="go-send">Request my free estimate</a><p class="qs">Questions first? Call Jess at <a href="tel:'+PHONE+'" class="nowrap">'+PHONE_TXT+'</a></p>';
+ setLinks();
+ document.getElementById('go-send').addEventListener('click',function(){setTimeout(function(){S.sent=true;render2();},600);});}
+function setLinks(){var m=message(),t=document.getElementById('go-send');if(!t)return;
  var desk=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
- foot.innerHTML=desk?'<div class="dk"><p>Text or call Jess</p><a class="bignum" href="tel:'+PHONE+'">'+PHONE_TXT+'</a><p style="margin-bottom:10px">Copy your request and paste it in a text, or email it.</p><div class="alt"><button class="btn btn-or" id="go-copy">Copy my request</button><a class="btn btn-ghost" id="go-mail">Email it to Jess</a></div><div class="copied" id="copied" aria-live="polite"></div></div>'
-  :'<a class="btn btn-or" id="go-text">Text this to Jess</a><a class="btn btn-ghost" href="tel:'+PHONE+'">Or call Jess <span class="nowrap">'+PHONE_TXT+'</span></a>';
- setLinks();}
-function setLinks(){var m=message(),t=document.getElementById('go-text'),mail=document.getElementById('go-mail'),cp=document.getElementById('go-copy');
- if(t)t.href='sms:'+PHONE+'?&body='+encodeURIComponent(m);
- if(mail)mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Quote request: '+WHOT[S.who])+'&body='+encodeURIComponent(m);
- if(cp)cp.onclick=function(){var d=document.getElementById('copied');(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){d.textContent='Copied! Paste it in a text to '+PHONE_TXT+'.';},function(){d.textContent='Copy didn\'t work here. Text '+PHONE_TXT+' or email '+EMAIL+'.';});};}
+ t.href=desk?'mailto:'+EMAIL+'?subject='+encodeURIComponent('Estimate request: '+WHOT[S.who])+'&body='+encodeURIComponent(m):'sms:'+PHONE+'?&body='+encodeURIComponent(m);}
+function renderThanks(){var first=esc(S.contact.name.trim().split(' ')[0]),m=message();
+ prog.style.width='100%';back.style.visibility='hidden';sub.textContent='Request sent';
+ body.innerHTML='<div class="thx"><div class="thx-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>'+
+ '<h3>Thanks, '+first+'!</h3><p>Jess will review everything and give you a call to schedule a time. For some jobs she\'ll set up a free walkthrough first so your estimate is exact.</p>'+
+ '<ol class="mini-steps"><li><b>Jess reviews your request</b></li><li><b>She calls you</b> to talk it through and set a time</li><li><b>Your place gets cleaned</b> and you come home to clean</li></ol>'+
+ '<p class="qs">Questions? Call or text <a href="tel:'+PHONE+'" class="nowrap">'+PHONE_TXT+'</a></p></div>';
+ foot.innerHTML='<button class="btn btn-ghost" id="go-again">Didn\'t send? Copy my request</button><div class="copied" id="copied" aria-live="polite"></div><button class="btn btn-or" data-close>Back to the site</button>';
+ document.getElementById('go-again').onclick=function(){var d=document.getElementById('copied');(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){d.textContent='Copied! Paste it in a text to '+PHONE_TXT+'.';},function(){d.textContent='Text '+PHONE_TXT+' or email '+EMAIL+'.';});};}
 function go(dir){var st=steps();S.i=Math.max(0,S.i+dir);if(S.i>=st.length){S.i=st.length;}
  render2();}
-function render2(){var st=steps();if(S.i>=st.length){prog.style.width='100%';back.style.visibility='visible';sub.textContent='Ready to send';renderSum();return;}render();}
+function render2(){var st=steps();if(S.sent){renderThanks();return;}if(S.i>=st.length){prog.style.width='100%';back.style.visibility='visible';sub.textContent='Ready to send';renderSum();return;}render();}
 body.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;var k=cur(),q=Q[k],v=b.dataset.v;
  if(k==='who'){S.who=v;S.a={};S.i=1;render2();return;}
  if(q.type==='date'){S.a[k]=v;var di=document.getElementById('f-date');if(di)di.value='';setTimeout(function(){go(1);},160);b.setAttribute('aria-pressed','true');return;}
