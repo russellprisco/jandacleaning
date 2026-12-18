@@ -4,5 +4,7 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
-  }
+  },
+  // Lets Cloudflare build a preview link for each pull request (branch builds run `wrangler preview`).
+  "previews": {}
 }
