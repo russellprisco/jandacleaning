@@ -202,7 +202,7 @@ function nudgeFor(){var a=S.a;
  return null;}
 function lines(){var out=[],a=S.a;PATHS[S.who].forEach(function(k){if(k==='contact')return;var v=a[k];if(v==null||(Array.isArray(v)&&!v.length))return;if(k==='extras')v=v.map(function(x){return EX[x][0];}).join(', ');else if(Array.isArray(v))v=v.join(', ');else if(k==='movedate')v=fmtDate(v);out.push([LABEL[k],v]);});return out;}
 function message(){var c=S.contact,L=lines(),nd=nudgeFor();
- var m='Hi Jess! I\'d like a quote from the website.\n\n'+WHOT[S.who]+'\n'+L.map(function(l){return '- '+l[0]+': '+l[1];}).join('\n');
+ var m='Hi Jess! I\'d like a quote.\n\n'+WHOT[S.who]+'\n'+L.map(function(l){return '- '+l[0]+': '+l[1];}).join('\n');
  if(S.nudge&&nd)m+='\n- Also: '+nd[0].replace(/\?$/,'');
  if(c.town)m+='\n- Town: '+c.town;if((c.sqft||'').trim())m+='\n- Square feet: '+c.sqft.trim();if(c.notes.trim())m+='\n- Notes: '+c.notes.trim();
  if(c.refOpen&&(c.ref||'').trim())m+='\n- Referred by: '+c.ref.trim()+((c.refPhone||'').trim()?' ('+c.refPhone.trim()+')':'')+' ($20 off first clean once confirmed)';
