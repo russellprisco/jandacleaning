@@ -496,3 +496,15 @@ h4.county{font:700 17px Outfit}
 .refbig div{background:#EAF7EF;border-color:#BFE5CD}.refbig b{color:#1E8A4C}
 .sbtn.rev{background:var(--or);border-color:var(--or);color:var(--ink)!important}.sbtn.rev:hover{background:#F8B04A}
 @media(max-width:860px){.pg-cta{display:none}}
+/* Dec 20: inner page tops on desktop: shorter photo up top, Google line + checks under it */
+.hr2{display:none}
+@media(min-width:861px){
+ .hero-grid{align-items:start}
+ .hero-grid .hl{display:none}
+ .hero-grid .hr2{display:block}
+ .hero-grid ul.hr2{display:flex}
+ .hright{padding-top:8px}
+ .hright .pic{aspect-ratio:16/9}
+ .hright .hstars.hr2{margin:16px 0 0}
+ .hright .chips.hr2{margin-top:10px}
+}
