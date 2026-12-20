@@ -485,3 +485,8 @@ h4.county{font:700 17px Outfit}
  .hero.home{display:flex;align-items:center;padding-top:44px;padding-bottom:44px;min-height:var(--heroH,auto);box-sizing:border-box}
  .hero.home>.wrap{width:100%}
 }
+/* Dec 20 v5: bigger logo, top of logo level with top of headline */
+@media(min-width:861px){
+ .hero.home .wrap{align-items:start}
+ .hero.home .lc .logo{width:400px}
+}
