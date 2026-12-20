@@ -1,8 +1,14 @@
 {
   "name": "jandacleaning",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "jandacleaning.seeyournew.site", "custom_domain": true }],
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/options", "/options/*", "/api/*"]
+  },
+  "services": [{ "binding": "OFFER", "service": "jess-offer" }]
 }
