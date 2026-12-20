@@ -270,3 +270,7 @@ sheet.addEventListener('click',function(e){if(e.target.closest('[data-close]'))c
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)close();
  if(e.key==='Tab'&&!sheet.hidden){var f=sheet.querySelectorAll('button:not([disabled]),a[href],input,select,textarea');if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 })();
+/* homepage before/after tabs */
+(function(){var tl=document.querySelector('.hometabs');if(!tl)return;var ts=[].slice.call(tl.querySelectorAll('[role=tab]'));
+function sel(t,f){ts.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(f)t.focus();}
+ts.forEach(function(b,i){b.addEventListener('click',function(){sel(b);});b.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?ts.length-1:null;if(j===null)return;e.preventDefault();sel(ts[(j+ts.length)%ts.length],true);});});})();
