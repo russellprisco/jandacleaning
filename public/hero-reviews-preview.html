@@ -40,11 +40,12 @@
 <style>
 .trustbar{display:none}
 @media(min-width:861px){
- .trustbar{display:block;background:#fff;border-bottom:1px solid var(--line)}
+ .trustbar{display:block;background:#FFF1DA;color:var(--ink);border-bottom:1px solid #F3DDB8}
+ .trustbar .chips li{color:var(--ink)}.trustbar .chips svg{color:#C26E00}
  .trustbar .chips{justify-content:center;margin:0;padding:10px 0;gap:6px 34px;font-size:15px}
  .hero.home .lc>.chips{display:none}
  .hrev{-webkit-mask-image:none;mask-image:none}
- .hero.home .lc .logo{width:400px;margin-top:-6px}
+ .hero.home .lc .logo{width:400px;height:auto;margin-top:-6px}
  .hero.home .lc .hstars{margin-top:22px}
 }
 </style></head>
@@ -154,5 +155,5 @@
 </div>
 <script src="js/site.js"></script>
 <div class="hrpop" id="hrpop" role="dialog" aria-modal="true" aria-label="Review"><div class="bx"><button type="button" class="x" aria-label="Close">×</button><div class="st">★★★★★</div><p id="hrq"></p><small id="hrw"></small></div></div>
-<script>(function(){var pop=document.getElementById('hrpop');document.querySelectorAll('.hr').forEach(function(b){b.addEventListener('click',function(){document.getElementById('hrq').textContent='"'+b.dataset.full+'"';document.getElementById('hrw').textContent=b.dataset.who;pop.classList.add('on');pop.querySelector('.x').focus();});});function c(){pop.classList.remove('on');}pop.addEventListener('click',function(e){if(e.target===pop||e.target.classList.contains('x'))c();});document.addEventListener('keydown',function(e){if(e.key==='Escape')c();});})();</script></body>
+<script>(function(){var pop=document.getElementById('hrpop');document.querySelectorAll('.hr').forEach(function(b){b.addEventListener('click',function(){document.getElementById('hrq').textContent='"'+b.dataset.full+'"';document.getElementById('hrw').textContent=b.dataset.who;pop.classList.add('on');pop.querySelector('.x').focus();});});function c(){pop.classList.remove('on');}pop.addEventListener('click',function(e){if(e.target===pop||e.target.classList.contains('x'))c();});document.addEventListener('keydown',function(e){if(e.key==='Escape')c();});})();</script><script>(function(){var lg=document.querySelector(".hero.home .lc .logo"),rv=document.querySelector(".hrev"),nm=document.querySelector(".hero.home .rc .num");if(!lg||!rv||!nm)return;function fit(){if(innerWidth<861){lg.style.removeProperty("width");return;}lg.style.width="400px";for(var i=0;i<3;i++){var r=lg.getBoundingClientRect(),d=rv.getBoundingClientRect().bottom-nm.getBoundingClientRect().bottom;if(Math.abs(d)<2)break;var w=Math.max(240,Math.min(440,r.width-d*r.width/r.height));lg.style.width=w+"px";}}addEventListener("load",fit);addEventListener("resize",fit);fit();})();</script></body>
 </html>
