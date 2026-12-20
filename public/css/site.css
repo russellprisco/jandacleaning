@@ -508,3 +508,31 @@ h4.county{font:700 17px Outfit}
  .hright .hstars.hr2{margin:16px 0 0}
  .hright .chips.hr2{margin-top:10px}
 }
+/* Dec 20: desktop header shows the phone number with call/text instead of round icons */
+.hphone{display:none}
+@media(min-width:1180px){
+ .hdr .acts .round{display:none}
+ .hphone{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;margin:0 6px 0 4px}
+ .hphone small{font-size:12.5px;color:var(--soft);font-weight:600}
+ .hphone small a{color:var(--teal-dd)}
+ .hphone .hnum{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+ .hphone .hnum:hover{color:var(--teal-dd)}
+}
+/* Dec 20: About "why choose" section: motto in a card so the right side isn't empty (desktop) */
+@media(min-width:861px){
+ .aboutwhy .two{align-items:center}
+ .aboutwhy .two>div:last-child{background:rgba(255,255,255,.05);border:1px solid rgba(95,212,224,.35);border-radius:24px;padding:36px 32px;text-align:center}
+ .aboutwhy .two>div:last-child .cta,.aboutwhy .two>div:last-child .cta2{justify-content:center}
+ .aboutwhy .two>div:last-child .cta .btn{width:100%;max-width:420px}
+}
+/* Dec 20: contact page desktop shows the number and email instead of Call/Text/Email buttons */
+.cdesk{display:none}
+@media(min-width:861px){
+ .cdesk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;max-width:560px}
+ .cdesk+.num{display:none}
+ .cdesk~.num,.cta2:has(+.cdesk){display:none}
+ .cbox{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border:1.5px solid var(--teal);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink)}
+ .cbox small{color:var(--soft);font-weight:600;font-size:13.5px}
+ .cbox b{font-size:19px;color:var(--teal-dd);overflow-wrap:anywhere}
+ .cbox:hover{background:var(--bub)}
+}

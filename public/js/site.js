@@ -32,20 +32,27 @@ document.querySelectorAll('.rail').forEach(function(rail){
  var nv=rail.nextElementSibling;if(nv&&nv.classList.contains('railnav')){var bs=nv.querySelectorAll('button');
   bs[0].addEventListener('click',function(){rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'});});
   bs[1].addEventListener('click',function(){rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'});});}
- /* auto move: one photo at a time, back to the start at the end; pauses on hover, touch, focus, dragging, and when off screen */
+ /* auto move: glides left nonstop and loops (the photos repeat, no jump back); pauses on hover, touch, focus, dragging, and when off screen */
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var hold=0,vis=false,inside=false;
- function wait(){hold=Date.now()+8000;}
- rail.addEventListener('mouseenter',function(){inside=true;});rail.addEventListener('mouseleave',function(){inside=false;});
+ var pairs=[].slice.call(rail.querySelectorAll(':scope>.pair'));if(pairs.length<2)return;
+ pairs.forEach(function(p){var c=p.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('inert','');c.classList.add('clone');rail.appendChild(c);});
+ rail.style.scrollSnapType='none';
+ var hold=0,vis=false,inside=false,pos=rail.scrollLeft,last=0,SPEED=28;
+ function wait(){hold=Date.now()+6000;}
+ rail.addEventListener('mouseenter',function(){inside=true;});rail.addEventListener('mouseleave',function(){inside=false;pos=rail.scrollLeft;});
  ['pointerdown','touchstart','wheel','keydown','focusin'].forEach(function(t){rail.addEventListener(t,wait,{passive:true});});
  if(nv)nv.addEventListener('click',wait);
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(rail);else vis=true;
- setInterval(function(){
-  if(!vis||inside||Date.now()<hold||document.hidden||rail.scrollWidth<=rail.clientWidth+4)return;
-  var card=rail.querySelector('.pair'),step=card?card.getBoundingClientRect().width+14:rail.clientWidth*.8;
-  if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4)rail.scrollTo({left:0,behavior:'smooth'});
-  else rail.scrollBy({left:step,behavior:'smooth'});
- },3500);
+ function loopW(){var f=rail.querySelector('.pair.clone');return f?f.offsetLeft-pairs[0].offsetLeft:0;}
+ function tick(t){var dt=last?Math.min(t-last,60):0;last=t;
+  var w=loopW();
+  if(w>0&&rail.scrollLeft>=w){rail.scrollLeft-=w;pos=rail.scrollLeft;}
+  if(vis&&!inside&&Date.now()>=hold&&!document.hidden&&rail.scrollWidth>rail.clientWidth+4){
+   if(Math.abs(rail.scrollLeft-pos)>2)pos=rail.scrollLeft;
+   pos+=SPEED*dt/1000;if(w>0&&pos>=w)pos-=w;rail.scrollLeft=pos;
+  }
+  requestAnimationFrame(tick);}
+ requestAnimationFrame(tick);
 });
 
 /* bubble scrub (home only) */
@@ -68,7 +75,8 @@ document.querySelectorAll('.rail').forEach(function(rail){
  function run(){if(fxOn)return;fxOn=true;requestAnimationFrame(tick);}
  function tick(){fctx.clearRect(0,0,W,H);bubbles=bubbles.filter(function(b){b.life++;b.x+=b.vx+Math.sin(b.life*.08)*.3;b.y+=b.vy;return b.life<b.max;});bubbles.forEach(function(b){var t=b.life/b.max;bub(b,t<.15?t/.15:1-Math.pow(t,3));});if(bubbles.length)requestAnimationFrame(tick);else{fxOn=false;fctx.clearRect(0,0,W,H);}}
  function setP(np){np=Math.max(0,Math.min(1,np));var k=np*stamps.length;if(Math.floor(k)!==Math.floor(lastK))spawn(k,np>p?11:4);lastK=k;p=np;draw();}
- function sp(){var r=scrub.getBoundingClientRect(),vh=window.innerHeight,st=window.innerWidth>860?vh*.4:Math.min(vh-r.height-20,vh*.6),en=st-vh*.45;return(st-r.top)/(st-en);}
+ var D=scrub.dataset,num=function(v,d){v=parseFloat(v);return isNaN(v)?d:v;};
+ function sp(){var r=scrub.getBoundingClientRect(),vh=window.innerHeight,dk=window.innerWidth>860,st=dk?vh*num(D.startDesktop,.35):Math.min(vh-r.height-20,vh*num(D.startMobile,.6)),en=st-vh*(dk?num(D.lengthDesktop,.45):num(D.lengthMobile,.45));return(st-r.top)/(st-en);}
  function onScroll(){if(mode!=='scroll'){if(Math.abs(window.scrollY-holdY)>90){mode='scroll';to(sp());}return;}if(!anim)setP(sp());}
  function to(t){t=Math.max(0,Math.min(1,t));if(anim)cancelAnimationFrame(anim.id);var f=p,t0=performance.now(),dur=reduce?1:750*Math.max(.25,Math.abs(t-f));anim={id:0};(function step(now){var q=Math.min(1,(now-t0)/dur),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;setP(f+(t-f)*e);if(q<1)anim.id=requestAnimationFrame(step);else anim=null;})(t0);}
  btnB.addEventListener('click',function(){mode='b';holdY=window.scrollY;to(0);});
