@@ -543,3 +543,10 @@ h4.county{font:700 17px Outfit}
 .hometabs button{font:600 15px Outfit,system-ui,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
 .hometabs button[aria-selected="true"]{border-color:var(--teal);background:var(--bub);color:var(--teal-dd)}
 .hpanel .rail{margin-top:16px}
+/* desktop gallery: one nonstop row */
+@media(min-width:861px){
+ .gal{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:4px}
+ .gal::-webkit-scrollbar{display:none}
+ .gal .gi{flex:0 0 260px;width:260px}
+ .gal .gi[hidden]{display:none}
+}
