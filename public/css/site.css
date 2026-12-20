@@ -493,3 +493,4 @@ h4.county{font:700 17px Outfit}
 .refsteps li:nth-child(4)::before{background:linear-gradient(135deg,#34B36B,#1E8A4C)}
 /* Dec 20: no gray scroll bar on before/after rows (they move on their own) */
 .rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.refbig div{background:#EAF7EF;border-color:#BFE5CD}.refbig b{color:#1E8A4C}
