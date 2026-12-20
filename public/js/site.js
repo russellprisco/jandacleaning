@@ -9,7 +9,7 @@ var IC={
  bldg:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
  sign:'<path d="M4 21V5M4 5h14l-2 4 2 4H4"/>',
  brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
- basket:'<path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/>',
+ win:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/>',basket:'<path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/>',
  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
  cabin:'<path d="M2 12l10-8 10 8M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
@@ -54,7 +54,7 @@ document.querySelectorAll('.rail').forEach(function(rail){
  function run(){if(fxOn)return;fxOn=true;requestAnimationFrame(tick);}
  function tick(){fctx.clearRect(0,0,W,H);bubbles=bubbles.filter(function(b){b.life++;b.x+=b.vx+Math.sin(b.life*.08)*.3;b.y+=b.vy;return b.life<b.max;});bubbles.forEach(function(b){var t=b.life/b.max;bub(b,t<.15?t/.15:1-Math.pow(t,3));});if(bubbles.length)requestAnimationFrame(tick);else{fxOn=false;fctx.clearRect(0,0,W,H);}}
  function setP(np){np=Math.max(0,Math.min(1,np));var k=np*stamps.length;if(Math.floor(k)!==Math.floor(lastK))spawn(k,np>p?11:4);lastK=k;p=np;draw();}
- function sp(){var r=scrub.getBoundingClientRect(),vh=window.innerHeight,st=window.innerWidth>860?vh*.7:Math.min(vh-r.height-20,vh*.6),en=st-vh*.45;return(st-r.top)/(st-en);}
+ function sp(){var r=scrub.getBoundingClientRect(),vh=window.innerHeight,st=window.innerWidth>860?vh*.6:Math.min(vh-r.height-20,vh*.6),en=st-vh*.45;return(st-r.top)/(st-en);}
  function onScroll(){if(mode!=='scroll'){if(Math.abs(window.scrollY-holdY)>90){mode='scroll';to(sp());}return;}if(!anim)setP(sp());}
  function to(t){t=Math.max(0,Math.min(1,t));if(anim)cancelAnimationFrame(anim.id);var f=p,t0=performance.now(),dur=reduce?1:750*Math.max(.25,Math.abs(t-f));anim={id:0};(function step(now){var q=Math.min(1,(now-t0)/dur),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;setP(f+(t-f)*e);if(q<1)anim.id=requestAnimationFrame(step);else anim=null;})(t0);}
  btnB.addEventListener('click',function(){mode='b';holdY=window.scrollY;to(0);});
@@ -85,7 +85,8 @@ var WHO=[
  {k:'sell',t:'Selling a home',d:'For real estate agents and sellers: listing-ready',ic:'sign'},
  {k:'camp',t:'Camp or cabin opening and closing',d:'Spring opening and fall closing',ic:'cabin'},
  {k:'biz',t:'Business or office',d:'Offices, shops and workspaces, on your schedule',ic:'brief'},
- {k:'laundry',t:'Laundry service',d:'Wash, dry and fold, or linens for rentals',ic:'basket'}];
+ {k:'laundry',t:'Laundry service',d:'Wash, dry and fold, or linens for rentals',ic:'basket'},
+ {k:'windows',t:'Window cleaning',d:'Inside, and outside on the ground floor',ic:'win'}];
 var O=function(v,t,d,ic,pop){return{v:v,t:t,d:d,ic:ic,pop:pop};};
 var Q={
  who:{h:'What can we help with?',s:'Pick the one that fits best.',one:true,opts:WHO.map(function(w){return O(w.k,w.t,w.d,w.ic);})},
@@ -107,6 +108,8 @@ var Q={
  bizoften:{h:'How often?',one:true,opts:[O('Daily','Daily'),O('A few times a week','A few times a week'),O('Weekly','Weekly'),O('Every 2 weeks','Every 2 weeks'),O('Monthly','Monthly'),O('Just once','Just once')]},
  bizwhen:{h:'When should we clean?',one:true,two:true,opts:[O('After hours','After hours'),O('During the day','During the day'),O('Either is fine','Either is fine')]},
  loads:{h:'What do you need washed?',opts:[O('Everyday clothes','Everyday clothes',null,'basket'),O('Sheets and towels','Sheets and towels',null,'basket'),O('Rental linens','Rental linens','For Airbnbs and rentals','key')]},
+ winside:{h:'Which side of the windows?',one:true,opts:[O('Inside and outside','Inside and outside','Outside on the ground floor','win','Most popular'),O('Inside only','Inside only',null,'win'),O('Outside only','Outside only','Ground floor','win')]},
+ wincount:{h:'About how many windows?',one:true,two:true,opts:[O('1 to 10','1 to 10'),O('11 to 20','11 to 20'),O('21 to 30','21 to 30'),O('More than 30','More than 30')]},
  laoften:{h:'How often?',one:true,opts:[O('Weekly','Weekly'),O('Every 2 weeks','Every 2 weeks'),O('Just once','Just once')]},
  pets:{h:'Any pets in the home?',s:'Totally fine. It just helps with planning (and pet hair).',one:true,two:true,opts:[O('No pets','No pets'),O('Dog','Dog'),O('Cat','Cat'),O('Dog and cat','Dog and cat')]},
  extras:{h:'Anything extra?',s:'Add any of these to your clean. Jess will include them in your quote.',opts:null},
@@ -116,8 +119,8 @@ var Q={
 };
 var EX={fridge:['Inside the fridge and freezer','We empty, wipe and clean every shelf'],oven:['Inside the oven','Burnt-on grease and racks'],cabinets:['Inside cabinets and drawers','Great for move-outs'],detail:['Kitchen and bathroom detailing','Grout, fixtures, build-up, the extra scrub'],laundry:['Laundry and linens','Wash, dry, fold and make the beds'],reset:['Property prep and reset','Beds made, towels set, everything staged'],windows:['Window washing','Clear, streak-free glass'],carpets:['Carpet and rug shampooing','Freshen up carpets and rugs'],dishes:['Dishwashing','Dishes washed and put away']};
 var EXFOR={camp:[['fridge','Popular for openings'],['laundry','Bedding and towels'],['detail'],['oven']],home:[['detail','Popular for first cleans'],['fridge'],['oven'],['windows'],['carpets'],['dishes'],['laundry']],move:[['fridge','Landlords check this first'],['oven','Landlords check this first'],['cabinets','Popular for moves'],['carpets'],['windows'],['detail']],str:[['laundry','Most hosts add this'],['reset','Guest-ready touches'],['dishes'],['fridge'],['detail']],rental:[['fridge','Popular for turnovers'],['oven'],['cabinets'],['detail']],sell:[['detail','Shines in photos'],['windows','Shines in photos'],['carpets'],['fridge'],['oven'],['reset','Staged for showings']],biz:[['detail'],['windows'],['carpets']]};
-var PATHS={camp:['campneed','place','beds','baths','extras','movedate','contact'],home:['place','beds','baths','often','state','pets','extras','when','contact'],move:['side','place','beds','baths','empty','extras','movedate','contact'],str:['place','beds','baths','turn','units','extras','when','contact'],rental:['llneed','units','place','beds','extras','when','contact'],sell:['role','sellneed','place','beds','baths','extras','when','contact'],biz:['biztype','bizsize','bizoften','bizwhen','extras','when','contact'],laundry:['loads','laoften','when','contact']};
-var LABEL={campneed:'Needs',place:'Place',beds:'Bedrooms',baths:'Bathrooms',often:'How often',state:'Right now',side:'Moving',empty:'Empty?',movedate:'Date',turn:'Turnovers',units:'Properties',llneed:'Needs',role:'I am a',sellneed:'Needs',biztype:'Space',bizsize:'Size',bizoften:'How often',bizwhen:'Clean',loads:'Laundry',laoften:'How often',pets:'Pets',extras:'Extras',when:'Start'};
+var PATHS={camp:['campneed','place','beds','baths','extras','movedate','contact'],home:['place','beds','baths','often','state','pets','extras','when','contact'],move:['side','place','beds','baths','empty','extras','movedate','contact'],str:['place','beds','baths','turn','units','extras','when','contact'],rental:['llneed','units','place','beds','extras','when','contact'],sell:['role','sellneed','place','beds','baths','extras','when','contact'],biz:['biztype','bizsize','bizoften','bizwhen','extras','when','contact'],laundry:['loads','laoften','when','contact'],windows:['place','winside','wincount','when','contact']};
+var LABEL={campneed:'Needs',place:'Place',beds:'Bedrooms',baths:'Bathrooms',often:'How often',state:'Right now',side:'Moving',empty:'Empty?',movedate:'Date',turn:'Turnovers',units:'Properties',llneed:'Needs',role:'I am a',sellneed:'Needs',biztype:'Space',bizsize:'Size',bizoften:'How often',bizwhen:'Clean',loads:'Laundry',winside:'Windows',wincount:'How many',laoften:'How often',pets:'Pets',extras:'Extras',when:'Start'};
 var WHOT={};WHO.forEach(function(w){WHOT[w.k]=w.t;});
 var PAGE_TOWN=document.body.getAttribute('data-town')||'';
 
@@ -191,6 +194,7 @@ function recText(){var a=S.a;
  if(S.who==='sell')return['Listing-ready, inside and out','A deep clean so it shines in photos and stays show-ready for buyers.'];
  if(S.who==='biz')return['A clean workspace, '+(a.bizoften||'').toLowerCase(),'Scheduled '+(a.bizwhen==='During the day'?'during the day':'around your hours')+', insured, with a COI if you need one.'];
  if(S.who==='camp')return['Camp ready, then closed up right','Opened up fresh for the season'+(a.campneed==='Closing for the season'?'':' and closed up clean when it\'s time')+'.'];
+ if(S.who==='windows')return['Clear, streak-free windows',(a.winside||'Inside and outside')+', '+((a.wincount||'').toLowerCase()||'all')+' windows. Jess will confirm the details with you.'];
  return['Laundry, done for you','Washed, dried and folded.'];}
 function nudgeFor(){var a=S.a;
  if(S.who==='home'&&a.often==='Just once')return['Want to keep it this clean?','Ask Jess for every-2-weeks pricing too. Regular visits usually cost less each time.'];
