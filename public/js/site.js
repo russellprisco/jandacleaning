@@ -32,28 +32,33 @@ document.querySelectorAll('.rail').forEach(function(rail){
  var nv=rail.nextElementSibling;if(nv&&nv.classList.contains('railnav')){var bs=nv.querySelectorAll('button');
   bs[0].addEventListener('click',function(){rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'});});
   bs[1].addEventListener('click',function(){rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'});});}
- /* auto move: glides left nonstop and loops (the photos repeat, no jump back); pauses on hover, touch, focus, dragging, and when off screen */
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var pairs=[].slice.call(rail.querySelectorAll(':scope>.pair'));if(pairs.length<2)return;
- pairs.forEach(function(p){var c=p.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('inert','');c.classList.add('clone');rail.appendChild(c);});
- rail.style.scrollSnapType='none';
- var hold=0,vis=false,inside=false,pos=rail.scrollLeft,last=0,SPEED=28;
- function wait(){hold=Date.now()+6000;}
- rail.addEventListener('mouseenter',function(){inside=true;});rail.addEventListener('mouseleave',function(){inside=false;pos=rail.scrollLeft;});
- ['pointerdown','touchstart','wheel','keydown','focusin'].forEach(function(t){rail.addEventListener(t,wait,{passive:true});});
- if(nv)nv.addEventListener('click',wait);
- if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(rail);else vis=true;
- function loopW(){var f=rail.querySelector('.pair.clone');return f?f.offsetLeft-pairs[0].offsetLeft:0;}
- function tick(t){var dt=last?Math.min(t-last,60):0;last=t;
-  var w=loopW();
-  if(w>0&&rail.scrollLeft>=w){rail.scrollLeft-=w;pos=rail.scrollLeft;}
-  if(vis&&!inside&&Date.now()>=hold&&!document.hidden&&rail.scrollWidth>rail.clientWidth+4){
-   if(Math.abs(rail.scrollLeft-pos)>2)pos=rail.scrollLeft;
-   pos+=SPEED*dt/1000;if(w>0&&pos>=w)pos-=w;rail.scrollLeft=pos;
-  }
-  requestAnimationFrame(tick);}
- requestAnimationFrame(tick);
+ if(nv)nv.addEventListener('click',function(){rail.dispatchEvent(new Event('loophold'));});
+ makeLoop(rail,'.pair',28);
 });
+/* nonstop loop: copies the items once so the row glides left forever (no jump back); pauses on hover, touch, focus, and when off screen.
+   Returns rebuild() for when the items shown change (gallery filter). */
+function makeLoop(el,sel,SPEED,when){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return function(){};
+ var hold=0,vis=false,inside=false,pos=0,last=0,first=null;
+ function clear(){[].slice.call(el.querySelectorAll(':scope>.clone')).forEach(function(c){c.remove();});}
+ function rebuild(){clear();first=null;el.scrollLeft=0;pos=0;if(when&&!when())return;
+  var it=[].slice.call(el.querySelectorAll(':scope>'+sel)).filter(function(x){return !x.hidden;});if(it.length<2)return;first=it[0];
+  it.forEach(function(p){var c=p.cloneNode(true);c.classList.add('clone');c.setAttribute('aria-hidden','true');c.removeAttribute('id');
+   if(c.matches('button,a,input'))c.tabIndex=-1;c.querySelectorAll('button,a,input,[tabindex]').forEach(function(f){f.tabIndex=-1;});el.appendChild(c);});
+  el.style.scrollSnapType='none';}
+ function wait(){hold=Date.now()+6000;}
+ el.addEventListener('mouseenter',function(){inside=true;});el.addEventListener('mouseleave',function(){inside=false;pos=el.scrollLeft;});
+ ['pointerdown','touchstart','wheel','keydown','focusin','loophold'].forEach(function(t){el.addEventListener(t,wait,{passive:true});});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(el);else vis=true;
+ function loopW(){var f=el.querySelector(':scope>.clone');return f&&first?f.offsetLeft-first.offsetLeft:0;}
+ function tick(t){var dt=last?Math.min(t-last,60):0;last=t;
+  if(first){var w=loopW();
+   if(w>0&&el.scrollLeft>=w){el.scrollLeft-=w;pos=el.scrollLeft;}
+   if(vis&&!inside&&Date.now()>=hold&&!document.hidden&&el.scrollWidth>el.clientWidth+4){
+    if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft;
+    pos+=SPEED*dt/1000;if(w>0&&pos>=w)pos-=w;el.scrollLeft=pos;}}
+  requestAnimationFrame(tick);}
+ rebuild();requestAnimationFrame(tick);return rebuild;}
 
 /* bubble scrub (home only) */
 (function(){
@@ -89,9 +94,14 @@ document.querySelectorAll('.rail').forEach(function(rail){
 /* gallery filter */
 document.querySelectorAll('.gchips').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.getAttribute('data-cat');
  g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
- document.querySelectorAll('.gi').forEach(function(i){i.hidden=!(c==='All'||i.getAttribute('data-cat')===c);});
+ document.querySelectorAll('.gi:not(.clone)').forEach(function(i){i.hidden=!(c==='All'||i.getAttribute('data-cat')===c);});
+ var gl=g.nextElementSibling;if(gl&&gl.galLoop)gl.galLoop();
  var gal=g.nextElementSibling,st=parseFloat(getComputedStyle(g).top)||0,target=gal.getBoundingClientRect().top+window.scrollY-st-g.offsetHeight-8;if(window.scrollY>target+2)window.scrollTo({top:target,behavior:'smooth'});});
  window.addEventListener('scroll',function(){var t=parseFloat(getComputedStyle(g).top)||0;g.classList.toggle('stuck',g.getBoundingClientRect().top<=t+1&&g.nextElementSibling.getBoundingClientRect().bottom>t+g.offsetHeight);},{passive:true});});
+/* gallery: on desktop the photos glide in one nonstop row; phones keep the grid */
+document.querySelectorAll('.gal').forEach(function(gal){var dk=matchMedia('(min-width:861px)');
+ gal.galLoop=makeLoop(gal,'.gi',32,function(){return dk.matches;});
+ (dk.addEventListener?dk.addEventListener('change',gal.galLoop):dk.addListener(gal.galLoop));});
 /* gallery lightbox */
 (function(){var lb=document.getElementById('lb');if(!lb||!lb.showModal)return;var im=document.getElementById('lb-img'),cp=document.getElementById('lb-cap');
  document.addEventListener('click',function(e){var g=e.target.closest('.gi');if(g){im.src=g.getAttribute('data-full');im.alt=g.getAttribute('data-cap');cp.textContent=g.getAttribute('data-cap');lb.showModal();}});
