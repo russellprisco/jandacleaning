@@ -490,3 +490,4 @@ h4.county{font:700 17px Outfit}
  .hero.home .wrap{align-items:start}
  .hero.home .lc .logo{width:400px}
 }
+.refsteps li:nth-child(4)::before{background:linear-gradient(135deg,#34B36B,#1E8A4C)}
