@@ -444,3 +444,25 @@ h4.county{font:700 17px Outfit}
 .refbig div{flex:1 1 220px;background:#FFF6E6;border:1px solid #F3D9A8;border-radius:20px;padding:20px}
 .refbig b{display:block;font-size:34px;color:var(--or-d);line-height:1.1}
 .arealinks a.alltowns{background:var(--bub);border-style:dashed;border-color:var(--teal)}
+/* Dec 20: home hero fits above the fold on desktop */
+@media(min-width:861px){
+ .hero.home{padding-top:22px;padding-bottom:30px}
+ .hero.home .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:48px;align-items:center;text-align:left}
+ .hero.home .wrap>*{grid-column:2}
+ .hero.home .logo{grid-column:1;grid-row:1/9;width:100%;max-width:400px;margin:0 auto;align-self:center}
+ .hero.home h1{margin:0;max-width:none;font-size:clamp(34px,3.4vw,46px)}
+ .hero.home p.intro{margin:12px 0 0;font-size:17.5px}
+ .hero.home .cta,.hero.home .cta2,.hero.home .chips{justify-content:flex-start}
+ .hero.home .cta{margin-top:18px}
+ .hero.home .cta .btn{min-width:330px}
+ .hero.home .cta2 .btn{min-width:160px}
+ .hero.home .hstars{margin-top:12px}
+ .hero.home .chips{margin-top:12px}
+}
+@media(min-width:861px){
+ .hero.home{padding-top:18px}
+ .hero.home .chips{gap:6px 14px;font-size:14px}
+ .hero.home .chips li{white-space:nowrap}
+ .hero.home .cta2{margin-top:8px}
+ .hero.home .num{margin-top:8px}
+}
