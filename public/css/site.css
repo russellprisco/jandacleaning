@@ -480,3 +480,8 @@ h4.county{font:700 17px Outfit}
  .hero.home .rightcol .cta2{display:grid;grid-template-columns:1fr 1fr}
  .hero.home .rightcol .cta2 .btn{min-width:0}
 }
+/* Dec 20 v4: hero fills the screen on desktop, both sides centered with room on top */
+@media(min-width:861px){
+ .hero.home{display:flex;align-items:center;padding-top:44px;padding-bottom:44px;min-height:var(--heroH,auto);box-sizing:border-box}
+ .hero.home>.wrap{width:100%}
+}
