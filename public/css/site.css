@@ -538,3 +538,8 @@ h4.county{font:700 17px Outfit}
  .cbox b{font-size:19px;color:var(--teal-dd);overflow-wrap:anywhere}
  .cbox:hover{background:var(--bub)}
 }
+/* homepage before/after tabs */
+.hometabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+.hometabs button{font:600 15px Outfit,system-ui,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.hometabs button[aria-selected="true"]{border-color:var(--teal);background:var(--bub);color:var(--teal-dd)}
+.hpanel .rail{margin-top:16px}
