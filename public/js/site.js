@@ -284,3 +284,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidd
 (function(){var tl=document.querySelector('.hometabs');if(!tl)return;var ts=[].slice.call(tl.querySelectorAll('[role=tab]'));
 function sel(t,f){ts.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(f)t.focus();}
 ts.forEach(function(b,i){b.addEventListener('click',function(){sel(b);});b.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?ts.length-1:null;if(j===null)return;e.preventDefault();sel(ts[(j+ts.length)%ts.length],true);});});})();
+/* phones: show the referral bar right under the first section of the page */
+(function(){var r=document.querySelector('body>.refer'),m=document.querySelector('main');if(!r||!m)return;var s=m.querySelector(':scope>section');if(!s)return;
+ var c=r.cloneNode(true);c.classList.add('refer-in');s.insertAdjacentElement('afterend',c);})();
