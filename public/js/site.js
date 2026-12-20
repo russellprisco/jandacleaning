@@ -32,6 +32,20 @@ document.querySelectorAll('.rail').forEach(function(rail){
  var nv=rail.nextElementSibling;if(nv&&nv.classList.contains('railnav')){var bs=nv.querySelectorAll('button');
   bs[0].addEventListener('click',function(){rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'});});
   bs[1].addEventListener('click',function(){rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'});});}
+ /* auto move: one photo at a time, back to the start at the end; pauses on hover, touch, focus, dragging, and when off screen */
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var hold=0,vis=false,inside=false;
+ function wait(){hold=Date.now()+8000;}
+ rail.addEventListener('mouseenter',function(){inside=true;});rail.addEventListener('mouseleave',function(){inside=false;});
+ ['pointerdown','touchstart','wheel','keydown','focusin'].forEach(function(t){rail.addEventListener(t,wait,{passive:true});});
+ if(nv)nv.addEventListener('click',wait);
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(rail);else vis=true;
+ setInterval(function(){
+  if(!vis||inside||Date.now()<hold||document.hidden||rail.scrollWidth<=rail.clientWidth+4)return;
+  var card=rail.querySelector('.pair'),step=card?card.getBoundingClientRect().width+14:rail.clientWidth*.8;
+  if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4)rail.scrollTo({left:0,behavior:'smooth'});
+  else rail.scrollBy({left:step,behavior:'smooth'});
+ },3500);
 });
 
 /* bubble scrub (home only) */
