@@ -519,6 +519,8 @@ h4.county{font:700 17px Outfit}
  .hphone .hnum:hover{color:var(--teal-dd)}
 }
 /* Dec 20: About "why choose" section: motto in a card so the right side isn't empty (desktop) */
+ .aboutwhy .two>div:last-child{background:rgba(255,255,255,.05);border:1px solid rgba(95,212,224,.35);border-radius:24px;padding:26px 20px;text-align:center}
+ .aboutwhy .two>div:last-child .cta,.aboutwhy .two>div:last-child .cta2{justify-content:center}
 @media(min-width:861px){
  .aboutwhy .two{align-items:center}
  .aboutwhy .two>div:last-child{background:rgba(255,255,255,.05);border:1px solid rgba(95,212,224,.35);border-radius:24px;padding:36px 32px;text-align:center}
