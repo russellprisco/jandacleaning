@@ -551,3 +551,8 @@ h4.county{font:700 17px Outfit}
  .gal .gi[hidden]{display:none}
 }
 .hrow{margin-top:34px}.hrow .hometabs{margin-top:0}
+/* phones: logo keeps its shape (no empty space under it); referral bar sits under the top section instead of above the menu */
+.hero.home .logo{height:auto}
+.refer-in{display:none}
+@media(max-width:860px){body>.refer{display:none}.refer-in{display:block;padding:12px 18px;font-size:15px}}
+@media(max-width:860px){.hero.home{padding-top:18px}.hero.home h1{margin-top:16px}.hero.home .cta{margin-top:18px}}
