@@ -444,39 +444,25 @@ h4.county{font:700 17px Outfit}
 .refbig div{flex:1 1 220px;background:#FFF6E6;border:1px solid #F3D9A8;border-radius:20px;padding:20px}
 .refbig b{display:block;font-size:34px;color:var(--or-d);line-height:1.1}
 .arealinks a.alltowns{background:var(--bub);border-style:dashed;border-color:var(--teal)}
-/* Dec 20: home hero fits above the fold on desktop */
-@media(min-width:861px){
- .hero.home{padding-top:22px;padding-bottom:30px}
- .hero.home .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:48px;align-items:center;text-align:left}
- .hero.home .wrap>*{grid-column:2}
- .hero.home .logo{grid-column:1;grid-row:1/9;width:100%;max-width:400px;margin:0 auto;align-self:center}
- .hero.home h1{margin:0;max-width:none;font-size:clamp(34px,3.4vw,46px)}
- .hero.home p.intro{margin:12px 0 0;font-size:17.5px}
- .hero.home .cta,.hero.home .cta2,.hero.home .chips{justify-content:flex-start}
- .hero.home .cta{margin-top:18px}
- .hero.home .cta .btn{min-width:330px}
- .hero.home .cta2 .btn{min-width:160px}
- .hero.home .hstars{margin-top:12px}
- .hero.home .chips{margin-top:12px}
+/* Dec 20 v3: desktop hero = logo + rating + checks left; headline, text, buttons right */
+@media(max-width:860px){
+ .hero.home .wrap{display:flex;flex-direction:column}
+ .hero.home .lc,.hero.home .rc{display:contents}
+ .hero.home .logo{order:1}.hero.home h1{order:2}.hero.home p.intro{order:3}.hero.home .cta{order:4}.hero.home .cta2{order:5}.hero.home .num{order:6}.hero.home .hstars{order:7}.hero.home .chips{order:8}
 }
 @media(min-width:861px){
- .hero.home{padding-top:18px}
- .hero.home .chips{gap:6px 14px;font-size:14px}
- .hero.home .chips li{white-space:nowrap}
- .hero.home .cta2{margin-top:8px}
- .hero.home .num{margin-top:8px}
-}
-/* Dec 20 v2: logo + headline + text on the left, buttons + rating + checks on the right */
-@media(min-width:861px){
- .hero.home .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:56px;align-items:center}
- .hero.home .wrap>.logo{grid-column:1;grid-row:1;width:300px;max-width:100%;margin:0 auto;align-self:end}
- .hero.home .wrap>h1{grid-column:1;grid-row:2;text-align:center;margin:14px auto 0;font-size:clamp(32px,3vw,42px)}
- .hero.home .wrap>p.intro{grid-column:1;grid-row:3;text-align:center;margin:10px auto 0;align-self:start}
- .hero.home .wrap>.rightcol{grid-column:2;grid-row:1/4;align-self:center}
- .hero.home .rightcol .cta,.hero.home .rightcol .cta2,.hero.home .rightcol .chips{justify-content:center}
- .hero.home .rightcol{text-align:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 22px 20px;box-shadow:0 20px 40px -26px rgba(13,60,70,.45)}
- .hero.home .rightcol .cta{margin-top:0}
- .hero.home .rightcol .cta .btn{min-width:0;width:100%}
- .hero.home .rightcol .cta2{display:grid;grid-template-columns:1fr 1fr}
- .hero.home .rightcol .cta2 .btn{min-width:0}
+ .hero.home{padding-top:26px;padding-bottom:34px}
+ .hero.home .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:center}
+ .hero.home .lc{text-align:center}
+ .hero.home .lc .logo{width:330px;max-width:100%;margin:0 auto}
+ .hero.home .lc .hstars{margin-top:18px}
+ .hero.home .lc .chips{justify-content:center;gap:6px 14px;font-size:14.5px;max-width:420px;margin:12px auto 0}
+ .hero.home .rc{text-align:left}
+ .hero.home .rc h1{margin:0;max-width:none;font-size:clamp(34px,3.4vw,48px)}
+ .hero.home .rc p.intro{margin:14px 0 0;font-size:17.5px}
+ .hero.home .rc .cta,.hero.home .rc .cta2{justify-content:flex-start}
+ .hero.home .rc .cta{margin-top:20px}
+ .hero.home .rc .cta .btn{min-width:330px}
+ .hero.home .rc .cta2 .btn{min-width:160px}
+ .hero.home .rc .num{margin-top:10px}
 }
