@@ -466,3 +466,17 @@ h4.county{font:700 17px Outfit}
  .hero.home .rc .cta2 .btn{min-width:160px}
  .hero.home .rc .num{margin-top:10px}
 }
+/* Dec 20 v2: logo + headline + text on the left, buttons + rating + checks on the right */
+@media(min-width:861px){
+ .hero.home .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:56px;align-items:center}
+ .hero.home .wrap>.logo{grid-column:1;grid-row:1;width:300px;max-width:100%;margin:0 auto;align-self:end}
+ .hero.home .wrap>h1{grid-column:1;grid-row:2;text-align:center;margin:14px auto 0;font-size:clamp(32px,3vw,42px)}
+ .hero.home .wrap>p.intro{grid-column:1;grid-row:3;text-align:center;margin:10px auto 0;align-self:start}
+ .hero.home .wrap>.rightcol{grid-column:2;grid-row:1/4;align-self:center}
+ .hero.home .rightcol .cta,.hero.home .rightcol .cta2,.hero.home .rightcol .chips{justify-content:center}
+ .hero.home .rightcol{text-align:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 22px 20px;box-shadow:0 20px 40px -26px rgba(13,60,70,.45)}
+ .hero.home .rightcol .cta{margin-top:0}
+ .hero.home .rightcol .cta .btn{min-width:0;width:100%}
+ .hero.home .rightcol .cta2{display:grid;grid-template-columns:1fr 1fr}
+ .hero.home .rightcol .cta2 .btn{min-width:0}
+}
