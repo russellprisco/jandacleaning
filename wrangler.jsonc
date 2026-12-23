@@ -10,5 +10,7 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/options", "/options/*", "/api/*"]
   },
-  "services": [{ "binding": "OFFER", "service": "jess-offer" }]
+  "services": [{ "binding": "OFFER", "service": "jess-offer" }],
+  // Cloudflare's test copy of each pull request needs this block. The offer page (/options) isn't connected there.
+  "previews": {}
 }
