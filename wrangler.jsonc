@@ -2,8 +2,8 @@
   "name": "jandacleaning",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
-  "workers_dev": true,
-  "routes": [{ "pattern": "jandacleaning.seeyournew.site", "custom_domain": true }],
+  "workers_dev": false,
+  "routes": [{ "pattern": "ja-gw6ydha3a2.seeyournew.site", "custom_domain": true }],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
